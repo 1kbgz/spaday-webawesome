@@ -2,7 +2,7 @@
 import {
   WaBeforePageChangeEvent
 } from "../chunks/chunk.XLATYKDG.js";
-import "../chunks/chunk.JHZRD2LV.js";
+import "../chunks/chunk.763SWQQU.js";
 export {
   WaBeforePageChangeEvent
 };

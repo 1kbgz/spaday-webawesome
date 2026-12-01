@@ -2,7 +2,7 @@
 import {
   WaAccordionItemTriggerEvent
 } from "../chunks/chunk.NSSMHWNA.js";
-import "../chunks/chunk.JHZRD2LV.js";
+import "../chunks/chunk.763SWQQU.js";
 export {
   WaAccordionItemTriggerEvent
 };

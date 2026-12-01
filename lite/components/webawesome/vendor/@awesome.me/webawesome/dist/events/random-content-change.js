@@ -2,7 +2,7 @@
 import {
   WaContentChangeEvent
 } from "../chunks/chunk.BZMNT3VX.js";
-import "../chunks/chunk.JHZRD2LV.js";
+import "../chunks/chunk.763SWQQU.js";
 export {
   WaContentChangeEvent
 };

@@ -2,7 +2,7 @@
 import {
   localeFieldOrder
 } from "../../../chunks/chunk.TDR7XG37.js";
-import "../../../chunks/chunk.JHZRD2LV.js";
+import "../../../chunks/chunk.763SWQQU.js";
 export {
   localeFieldOrder
 };
