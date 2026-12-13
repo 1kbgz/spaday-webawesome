@@ -2,7 +2,7 @@
 import {
   WaCreateEvent
 } from "../chunks/chunk.MBU7SJFC.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaCreateEvent
 };

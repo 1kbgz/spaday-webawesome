@@ -1,5 +1,5 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/events/column-pin.ts
 var WaColumnPinEvent = class extends Event {

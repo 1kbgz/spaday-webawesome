@@ -3,8 +3,8 @@ import {
   dist_exports,
   getAnimationNames,
   getEasingNames
-} from "../../chunks/chunk.IUGEPFVM.js";
-import "../../chunks/chunk.763SWQQU.js";
+} from "../../chunks/chunk.32UZACFC.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   dist_exports as animations,
   getAnimationNames,

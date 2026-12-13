@@ -6,8 +6,8 @@ import {
   setBasePath,
   setIconPath,
   setKitCode
-} from "../chunks/chunk.HGBRCPUS.js";
-import "../chunks/chunk.763SWQQU.js";
+} from "../chunks/chunk.NX2QTWKA.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   getBasePath,
   getIconPath,

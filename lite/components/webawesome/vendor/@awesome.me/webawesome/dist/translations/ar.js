@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/ar.ts
 var translation = {
@@ -261,6 +261,7 @@ var translation = {
   remove: "\u062D\u0630\u0641",
   removeLink: "\u0625\u0632\u0627\u0644\u0629 \u0627\u0644\u0631\u0627\u0628\u0637",
   resetColumns: "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0627\u0644\u0623\u0639\u0645\u062F\u0629",
+  resetColumnWidths: "\u0625\u0639\u0627\u062F\u0629 \u062A\u0639\u064A\u064A\u0646 \u0639\u0631\u0636 \u0627\u0644\u0623\u0639\u0645\u062F\u0629",
   resize: "\u062A\u063A\u064A\u064A\u0631 \u0627\u0644\u062D\u062C\u0645",
   resizeColumn: "\u062A\u063A\u064A\u064A\u0631 \u062D\u062C\u0645 \u0627\u0644\u0639\u0645\u0648\u062F",
   row: "\u0627\u0644\u0635\u0641",
@@ -276,6 +277,7 @@ var translation = {
   selectAColorFromTheScreen: "\u0627\u062E\u062A\u0631 \u0644\u0648\u0646 \u0645\u0646 \u0627\u0644\u0634\u0627\u0634\u0629",
   selectAllRows: "\u062A\u062D\u062F\u064A\u062F \u0643\u0644 \u0627\u0644\u0635\u0641\u0648\u0641",
   selectCell: "\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u062E\u0644\u064A\u0629",
+  selectColumn: "\u062A\u062D\u062F\u064A\u062F \u0627\u0644\u0639\u0645\u0648\u062F",
   selected: "\u0645\u062D\u062F\u062F",
   selectedDateLabel: (date) => `\u0627\u0644\u0645\u062D\u062F\u062F: ${date}`,
   selectedRangeLabel: (range) => `\u0627\u0644\u0646\u0637\u0627\u0642 \u0627\u0644\u0645\u062D\u062F\u062F: ${range}`,

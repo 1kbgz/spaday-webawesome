@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/it.ts
 var translation = {
@@ -215,6 +215,7 @@ var translation = {
   remove: "Rimuovi",
   removeLink: "Rimuovi link",
   resetColumns: "Ripristina colonne",
+  resetColumnWidths: "Ripristina larghezza colonne",
   resize: "Ridimensiona",
   resizeColumn: "Ridimensiona colonna",
   row: "Riga",
@@ -230,6 +231,7 @@ var translation = {
   selectAColorFromTheScreen: "Seleziona un colore dalla schermo",
   selectAllRows: "Seleziona tutte le righe",
   selectCell: "Seleziona cella",
+  selectColumn: "Seleziona colonna",
   selected: "Selezionato",
   selectedDateLabel: (date) => `Selezionato: ${date}`,
   selectedRangeLabel: (range) => `Intervallo selezionato: ${range}`,

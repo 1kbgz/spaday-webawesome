@@ -2,7 +2,7 @@
 import {
   WaTabHideEvent
 } from "../chunks/chunk.YBFCQDTA.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaTabHideEvent
 };

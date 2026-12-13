@@ -2,7 +2,7 @@
 import {
   WaAccordionAfterExpandEvent
 } from "../chunks/chunk.MF234WAF.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaAccordionAfterExpandEvent
 };

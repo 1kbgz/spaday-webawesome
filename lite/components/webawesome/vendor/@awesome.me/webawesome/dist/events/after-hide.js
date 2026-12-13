@@ -2,7 +2,7 @@
 import {
   WaAfterHideEvent
 } from "../chunks/chunk.3NKIHICW.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaAfterHideEvent
 };

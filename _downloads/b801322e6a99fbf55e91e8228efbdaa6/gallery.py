@@ -157,6 +157,12 @@ forms = _section(
     "Forms",
     "Inputs, selectors, and validation-ready controls.",
     _demo(
+        "Tag input",
+        "Type a keyword and press Enter to add it to the list.",
+        _snippet("WaTagInput", 'tags = WaTagInput(label="Keywords", placeholder="Add a keyword", with_clear=True)'),
+        wa.WaTagInput(label="Keywords", placeholder="Add a keyword", with_clear=True),
+    ),
+    _demo(
         "Checkbox group",
         "Group related binary choices under one label.",
         _snippet(
@@ -423,6 +429,29 @@ navigation = _section(
     "Navigation",
     "Wayfinding for pages, collections, and hierarchies.",
     _demo(
+        "Stepper",
+        "Choose a step to move through checkout.",
+        _snippet(
+            "WaStep, WaStepper",
+            """
+            checkout = WaStepper(
+                WaStep("Cart", name="cart", completed=True),
+                WaStep("Delivery", name="delivery"),
+                WaStep("Payment", name="payment"),
+                active="delivery", clickable=True, label="Checkout",
+            )
+            """,
+        ),
+        wa.WaStepper(
+            wa.WaStep("Cart", name="cart", completed=True),
+            wa.WaStep("Delivery", name="delivery"),
+            wa.WaStep("Payment", name="payment"),
+            active="delivery",
+            clickable=True,
+            label="Checkout",
+        ),
+    ),
+    _demo(
         "Breadcrumb",
         "Show location within a hierarchy.",
         _snippet(
@@ -522,6 +551,39 @@ feedback = _section(
     "Feedback",
     "Status, progress, transient messages, and contextual help.",
     _demo(
+        "Timeline",
+        "Show the progress of a shipment.",
+        _snippet(
+            "WaTimeline, WaTimelineItem",
+            """
+            history = WaTimeline(
+                WaTimelineItem("Order received"),
+                WaTimelineItem("Packed"),
+                WaTimelineItem("Shipped", variant="success"),
+                label="Order history",
+            )
+            """,
+        ),
+        wa.WaTimeline(
+            wa.WaTimelineItem("Order received"),
+            wa.WaTimelineItem("Packed"),
+            wa.WaTimelineItem("Shipped", variant="success"),
+            label="Order history",
+        ),
+    ),
+    _demo(
+        "Countdown",
+        "Count down five minutes from page load.",
+        _snippet("WaCounter", 'timer = WaCounter(duration=300000, label="Time remaining")'),
+        wa.WaCounter(duration=300000, label="Time remaining"),
+    ),
+    _demo(
+        "Number ticker",
+        "Animate a total when it scrolls into view.",
+        _snippet("WaNumberTicker", "total = WaNumberTicker(value=12840, duration=1200)"),
+        wa.WaNumberTicker(value=12840, duration=1200),
+    ),
+    _demo(
         "Badge and tag",
         "Compact status and category labels.",
         _snippet(
@@ -597,6 +659,42 @@ media = _section(
     "media",
     "Media",
     "Images, icons, comparisons, rich text, and embedded content.",
+    _demo(
+        "Ambiance and lightbox",
+        "The image sets the caption colors. Select the thumbnail to open it full screen.",
+        _snippet(
+            "WaAmbiance, WaLightbox, WaLightboxItem",
+            """
+            from spaday import element
+
+            image = "preview.jpg"
+            preview = WaAmbiance(
+                WaLightbox(WaLightboxItem(
+                    element("img", src=image, alt="Gallery preview"),
+                    src=image, caption="Web Awesome",
+                )),
+                element("div", "Web Awesome", style="background:var(--ambiance-1);color:var(--ambiance-on-1)"),
+            )
+            """,
+        ),
+        wa.WaAmbiance(
+            wa.WaLightbox(
+                wa.WaLightboxItem(
+                    element("img", src=DEMO_IMAGE, alt="Gallery preview", class_="media-demo"),
+                    src=DEMO_IMAGE,
+                    caption="Web Awesome",
+                )
+            ),
+            element("div", "Web Awesome", style="padding:.75rem;background:var(--ambiance-1);color:var(--ambiance-on-1)"),
+            class_="media-demo",
+        ),
+    ),
+    _demo(
+        "Code highlighter",
+        "Display a Python snippet with a copy button.",
+        _snippet("WaCodeHighlighter", 'sample = WaCodeHighlighter(code="from spaday import App", language="python")'),
+        wa.WaCodeHighlighter(code="from spaday import App", language="python"),
+    ),
     _demo(
         "Animated image",
         "Provide accessible play and pause controls for motion.",

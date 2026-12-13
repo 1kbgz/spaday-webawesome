@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/sv.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Ta bort",
   removeLink: "Ta bort l\xE4nk",
   resetColumns: "\xC5terst\xE4ll kolumner",
+  resetColumnWidths: "\xC5terst\xE4ll kolumnbredder",
   resize: "\xC4ndra storlek",
   resizeColumn: "\xC4ndra kolumnbredd",
   row: "Rad",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "V\xE4lj en f\xE4rg fr\xE5n sk\xE4rmen",
   selectAllRows: "Markera alla rader",
   selectCell: "Markera cell",
+  selectColumn: "Markera kolumn",
   selected: "Vald",
   selectedDateLabel: (date) => `Valt: ${date}`,
   selectedRangeLabel: (range) => `Valt intervall: ${range}`,

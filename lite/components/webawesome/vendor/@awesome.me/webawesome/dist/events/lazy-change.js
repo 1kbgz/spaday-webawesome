@@ -2,7 +2,7 @@
 import {
   WaLazyChangeEvent
 } from "../chunks/chunk.ZSEFTQAO.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaLazyChangeEvent
 };

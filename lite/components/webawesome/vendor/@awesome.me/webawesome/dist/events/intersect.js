@@ -2,7 +2,7 @@
 import {
   WaIntersectEvent
 } from "../chunks/chunk.XZPLJ4VW.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaIntersectEvent
 };

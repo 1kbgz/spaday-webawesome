@@ -2,7 +2,7 @@
 import {
   WaLazyLoadEvent
 } from "../chunks/chunk.26QE47KB.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaLazyLoadEvent
 };

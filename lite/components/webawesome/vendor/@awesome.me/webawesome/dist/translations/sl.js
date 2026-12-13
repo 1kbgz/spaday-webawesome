@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/sl.ts
 var translation = {
@@ -268,6 +268,7 @@ var translation = {
   remove: "Odstrani",
   removeLink: "Odstrani povezavo",
   resetColumns: "Ponastavi stolpce",
+  resetColumnWidths: "Ponastavi \u0161irine stolpcev",
   resize: "Spremeni velikost",
   resizeColumn: "Spremeni velikost stolpca",
   row: "Vrstica",
@@ -292,6 +293,7 @@ var translation = {
   selectAColorFromTheScreen: "Izberite barvo z zaslona",
   selectAllRows: "Izberi vse vrstice",
   selectCell: "Izberi celico",
+  selectColumn: "Izberi stolpec",
   selected: "Izbrano",
   selectedDateLabel: (date) => `Izbrano: ${date}`,
   selectedRangeLabel: (range) => `Izbrano obdobje: ${range}`,

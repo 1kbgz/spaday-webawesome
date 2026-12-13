@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/fi.ts
 var translation = {
@@ -215,6 +215,7 @@ var translation = {
   remove: "Poista",
   removeLink: "Poista linkki",
   resetColumns: "Palauta sarakkeet",
+  resetColumnWidths: "Palauta sarakkeiden leveydet",
   resize: "Muuta kokoa",
   resizeColumn: "Muuta sarakkeen kokoa",
   row: "Rivi",
@@ -230,6 +231,7 @@ var translation = {
   selectAColorFromTheScreen: "Valitse v\xE4ri n\xE4yt\xF6lt\xE4",
   selectAllRows: "Valitse kaikki rivit",
   selectCell: "Valitse solu",
+  selectColumn: "Valitse sarake",
   selected: "Valittu",
   selectedDateLabel: (date) => `Valittu: ${date}`,
   selectedRangeLabel: (range) => `Valittu aikav\xE4li: ${range}`,

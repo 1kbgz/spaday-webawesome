@@ -2,7 +2,7 @@
 import {
   WaTabShowEvent
 } from "../chunks/chunk.SKLR37OM.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaTabShowEvent
 };

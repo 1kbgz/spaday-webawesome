@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/da.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Fjern",
   removeLink: "Fjern link",
   resetColumns: "Nulstil kolonner",
+  resetColumnWidths: "Nulstil kolonnebredder",
   resize: "Tilpas st\xF8rrelse",
   resizeColumn: "Tilpas kolonnebredde",
   row: "R\xE6kke",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "V\xE6lg en farve fra sk\xE6rmen",
   selectAllRows: "V\xE6lg alle r\xE6kker",
   selectCell: "V\xE6lg celle",
+  selectColumn: "V\xE6lg kolonne",
   selected: "Valgt",
   selectedDateLabel: (date) => `Valgt: ${date}`,
   selectedRangeLabel: (range) => `Valgt interval: ${range}`,

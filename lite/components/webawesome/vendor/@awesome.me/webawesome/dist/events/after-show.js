@@ -2,7 +2,7 @@
 import {
   WaAfterShowEvent
 } from "../chunks/chunk.PX3HMKF7.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaAfterShowEvent
 };

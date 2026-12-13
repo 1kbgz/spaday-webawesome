@@ -1,5 +1,5 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/events/cell-context-menu.ts
 var WaCellContextmenuEvent = class extends Event {

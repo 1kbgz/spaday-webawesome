@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/cs.ts
 var translation = {
@@ -244,6 +244,7 @@ var translation = {
   remove: "Odstranit",
   removeLink: "Odebrat odkaz",
   resetColumns: "Obnovit sloupce",
+  resetColumnWidths: "Obnovit \u0161\xED\u0159ky sloupc\u016F",
   resize: "Zm\u011Bnit velikost",
   resizeColumn: "Zm\u011Bnit \u0161\xED\u0159ku sloupce",
   row: "\u0158\xE1dek",
@@ -259,6 +260,7 @@ var translation = {
   selectAColorFromTheScreen: "Vybrat barvu z obrazovky",
   selectAllRows: "Vybrat v\u0161echny \u0159\xE1dky",
   selectCell: "Vybrat bu\u0148ku",
+  selectColumn: "Vybrat sloupec",
   selected: "Vybr\xE1no",
   selectedDateLabel: (date) => `Vybr\xE1no: ${date}`,
   selectedRangeLabel: (range) => `Vybran\xFD rozsah: ${range}`,

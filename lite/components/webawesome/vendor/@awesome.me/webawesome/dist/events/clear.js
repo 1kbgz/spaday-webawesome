@@ -2,7 +2,7 @@
 import {
   WaClearEvent
 } from "../chunks/chunk.JTOY5KP3.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaClearEvent
 };

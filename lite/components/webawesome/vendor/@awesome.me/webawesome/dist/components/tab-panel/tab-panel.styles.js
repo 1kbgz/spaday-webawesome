@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
 import {
   tab_panel_styles_default
-} from "../../chunks/chunk.DUMOVX4L.js";
-import "../../chunks/chunk.E4Q7ZNYW.js";
+} from "../../chunks/chunk.IOZQCLLD.js";
+import "../../chunks/chunk.TLFIX76K.js";
 import "../../chunks/chunk.BKE5EYM3.js";
-import "../../chunks/chunk.763SWQQU.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   tab_panel_styles_default as default
 };

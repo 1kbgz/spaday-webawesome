@@ -5,9 +5,9 @@ import {
   registerCodeGrammar,
   unwatchCodeHighlighter,
   watchCodeHighlighter
-} from "../../chunks/chunk.ANNJ3J2Z.js";
-import "../../chunks/chunk.HGBRCPUS.js";
-import "../../chunks/chunk.763SWQQU.js";
+} from "../../chunks/chunk.IUXEJS5U.js";
+import "../../chunks/chunk.NX2QTWKA.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   loadCodeGrammars,
   preloadCodeGrammars,

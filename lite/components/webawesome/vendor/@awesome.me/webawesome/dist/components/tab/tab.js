@@ -1,15 +1,15 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
 import {
   WaTab
-} from "../../chunks/chunk.BONFX54Q.js";
-import "../../chunks/chunk.5NWWGAFY.js";
+} from "../../chunks/chunk.B2RDJG5S.js";
+import "../../chunks/chunk.5ZSSLK3M.js";
 import "../../chunks/chunk.KWDPKKFO.js";
 import "../../chunks/chunk.PZAN6FPN.js";
-import "../../chunks/chunk.MHOHBKM7.js";
 import "../../chunks/chunk.H23DVATU.js";
-import "../../chunks/chunk.E4Q7ZNYW.js";
+import "../../chunks/chunk.ETMMT5QJ.js";
+import "../../chunks/chunk.TLFIX76K.js";
 import "../../chunks/chunk.BKE5EYM3.js";
-import "../../chunks/chunk.763SWQQU.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   WaTab as default
 };

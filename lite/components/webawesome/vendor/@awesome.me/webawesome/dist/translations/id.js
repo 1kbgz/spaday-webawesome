@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/id.ts
 var translation = {
@@ -215,6 +215,7 @@ var translation = {
   remove: "Hapus",
   removeLink: "Hapus tautan",
   resetColumns: "Atur ulang kolom",
+  resetColumnWidths: "Atur ulang lebar kolom",
   resize: "Ubah ukuran",
   resizeColumn: "Ubah ukuran kolom",
   row: "Baris",
@@ -230,6 +231,7 @@ var translation = {
   selectAColorFromTheScreen: "Pilih warna dari layar",
   selectAllRows: "Pilih semua baris",
   selectCell: "Pilih sel",
+  selectColumn: "Pilih kolom",
   selected: "Dipilih",
   selectedDateLabel: (date) => `Dipilih: ${date}`,
   selectedRangeLabel: (range) => `Rentang yang dipilih: ${range}`,

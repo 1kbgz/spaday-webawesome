@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/fr.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Retirer",
   removeLink: "Supprimer le lien",
   resetColumns: "R\xE9initialiser les colonnes",
+  resetColumnWidths: "R\xE9initialiser la largeur des colonnes",
   resize: "Redimensionner",
   resizeColumn: "Redimensionner la colonne",
   row: "Ligne",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: `S\xE9lectionnez une couleur \xE0 l'\xE9cran`,
   selectAllRows: "S\xE9lectionner toutes les lignes",
   selectCell: "S\xE9lectionner la cellule",
+  selectColumn: "S\xE9lectionner la colonne",
   selected: "S\xE9lectionn\xE9",
   selectedDateLabel: (date) => `S\xE9lectionn\xE9 : ${date}`,
   selectedRangeLabel: (range) => `Plage s\xE9lectionn\xE9e : ${range}`,

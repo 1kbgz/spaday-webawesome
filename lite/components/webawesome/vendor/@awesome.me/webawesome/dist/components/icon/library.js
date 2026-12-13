@@ -6,16 +6,16 @@ import {
   unregisterIconLibrary,
   unwatchIcon,
   watchIcon
-} from "../../chunks/chunk.BC3PCNTX.js";
-import "../../chunks/chunk.L5A4HNJK.js";
-import "../../chunks/chunk.JE7SQLHI.js";
+} from "../../chunks/chunk.GQC6SCH2.js";
+import "../../chunks/chunk.IBWPWE2X.js";
+import "../../chunks/chunk.VTRXK6S6.js";
 import {
   getDefaultIconFamily,
   getDefaultIconVariant
 } from "../../chunks/chunk.PM4OOGCP.js";
 import "../../chunks/chunk.NRKYOGEO.js";
-import "../../chunks/chunk.HGBRCPUS.js";
-import "../../chunks/chunk.763SWQQU.js";
+import "../../chunks/chunk.NX2QTWKA.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   getDefaultIconFamily,
   getDefaultIconVariant,

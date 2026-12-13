@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/uz.ts
 var translation = {
@@ -203,6 +203,7 @@ var translation = {
   remove: "Olib tashlash",
   removeLink: "Havolani olib tashlash",
   resetColumns: "Ustunlarni asliga qaytarish",
+  resetColumnWidths: "Ustun kengliklarini asliga qaytarish",
   resize: "O\u02BBlchamni o\u02BBzgartirish",
   resizeColumn: "Ustun kengligini o\u02BBzgartirish",
   row: "Qator",
@@ -218,6 +219,7 @@ var translation = {
   selectAColorFromTheScreen: "Ekrandan rang tanlash",
   selectAllRows: "Barcha qatorlarni tanlash",
   selectCell: "Katakni tanlash",
+  selectColumn: "Ustunni tanlash",
   selected: "Tanlangan",
   selectedDateLabel: (date) => `Tanlangan: ${date}`,
   selectedRangeLabel: (range) => `Tanlangan oraliq: ${range}`,

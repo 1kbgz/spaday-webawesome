@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/hu.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Elt\xE1vol\xEDt\xE1s",
   removeLink: "Hivatkoz\xE1s elt\xE1vol\xEDt\xE1sa",
   resetColumns: "Oszlopok vissza\xE1ll\xEDt\xE1sa",
+  resetColumnWidths: "Oszlopsz\xE9less\xE9gek vissza\xE1ll\xEDt\xE1sa",
   resize: "\xC1tm\xE9retez\xE9s",
   resizeColumn: "Oszlop \xE1tm\xE9retez\xE9se",
   row: "Sor",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "Sz\xEDn v\xE1laszt\xE1sa a k\xE9perny\u0151r\u0151l",
   selectAllRows: "\xD6sszes sor kijel\xF6l\xE9se",
   selectCell: "Cella kijel\xF6l\xE9se",
+  selectColumn: "Oszlop kijel\xF6l\xE9se",
   selected: "Kiv\xE1lasztva",
   selectedDateLabel: (date) => `Kiv\xE1lasztva: ${date}`,
   selectedRangeLabel: (range) => `Kiv\xE1lasztott tartom\xE1ny: ${range}`,

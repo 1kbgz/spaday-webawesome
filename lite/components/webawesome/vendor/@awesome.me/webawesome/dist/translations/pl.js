@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/pl.ts
 var translation = {
@@ -267,6 +267,7 @@ var translation = {
   remove: "Usun\u0105\u0107",
   removeLink: "Usu\u0144 link",
   resetColumns: "Resetuj kolumny",
+  resetColumnWidths: "Resetuj szeroko\u015Bci kolumn",
   resize: "Zmie\u0144 rozmiar",
   resizeColumn: "Zmie\u0144 szeroko\u015B\u0107 kolumny",
   row: "Wiersz",
@@ -291,6 +292,7 @@ var translation = {
   selectAColorFromTheScreen: "Pr\xF3bkuj z ekranu",
   selectAllRows: "Zaznacz wszystkie wiersze",
   selectCell: "Zaznacz kom\xF3rk\u0119",
+  selectColumn: "Zaznacz kolumn\u0119",
   selected: "Wybrano",
   selectedDateLabel: (date) => `Wybrano: ${date}`,
   selectedRangeLabel: (range) => `Wybrany zakres: ${range}`,

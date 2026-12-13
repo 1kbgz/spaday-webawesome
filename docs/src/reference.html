@@ -159,10 +159,13 @@
 <p><code class="docutils literal notranslate"><span class="pre">spaday_webawesome.components</span></code> contains typed classes generated from WebAwesome’s committed Custom
 Elements Manifest. Class names follow the upstream tags: <code class="docutils literal notranslate"><span class="pre">WaButton</span></code> maps to <code class="docutils literal notranslate"><span class="pre">&lt;wa-button&gt;</span></code>, <code class="docutils literal notranslate"><span class="pre">WaInput</span></code>
 maps to <code class="docutils literal notranslate"><span class="pre">&lt;wa-input&gt;</span></code>, and so on. Constructor keyword arguments mirror manifest attributes.</p>
-<p>All generated names are re-exported from <code class="docutils literal notranslate"><span class="pre">spaday_webawesome</span></code>.</p>
+<p>All 81 generated classes are re-exported from <code class="docutils literal notranslate"><span class="pre">spaday_webawesome</span></code>. Prefer the short sizes
+<code class="docutils literal notranslate"><span class="pre">xs</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code>, <code class="docutils literal notranslate"><span class="pre">m</span></code>, <code class="docutils literal notranslate"><span class="pre">l</span></code>, and <code class="docutils literal notranslate"><span class="pre">xl</span></code>. The manifest retains the deprecated long sizes accepted by Web Awesome
+3.16, plus the unused carousel <code class="docutils literal notranslate"><span class="pre">slides</span></code> and <code class="docutils literal notranslate"><span class="pre">currentSlide</span></code> and QR code <code class="docutils literal notranslate"><span class="pre">image_padding</span></code> arguments
+for existing callers.</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">spaday_webawesome</span><span class="w"> </span><span class="kn">import</span> <span class="n">WaButton</span>
 
-<span class="n">WaButton</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"small"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Save"</span><span class="p">)</span>
+<span class="n">WaButton</span><span class="p">(</span><span class="n">variant</span><span class="o">=</span><span class="s2">"brand"</span><span class="p">,</span> <span class="n">size</span><span class="o">=</span><span class="s2">"s"</span><span class="p">)</span><span class="o">.</span><span class="n">text</span><span class="p">(</span><span class="s2">"Save"</span><span class="p">)</span>
 </pre></div>
 </div>
 </section>

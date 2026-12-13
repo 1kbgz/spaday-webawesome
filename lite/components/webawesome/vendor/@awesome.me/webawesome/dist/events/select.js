@@ -2,7 +2,7 @@
 import {
   WaSelectEvent
 } from "../chunks/chunk.2LXKNNNE.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaSelectEvent
 };

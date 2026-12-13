@@ -4,7 +4,7 @@ import {
   getDefaultIconVariant,
   setDefaultIconFamilyAndVariant
 } from "../../chunks/chunk.PM4OOGCP.js";
-import "../../chunks/chunk.763SWQQU.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   getDefaultIconFamily,
   getDefaultIconVariant,

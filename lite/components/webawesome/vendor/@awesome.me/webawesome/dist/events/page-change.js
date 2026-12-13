@@ -2,7 +2,7 @@
 import {
   WaPageChangeEvent
 } from "../chunks/chunk.ZY7BMFLO.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaPageChangeEvent
 };

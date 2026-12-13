@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/pt.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Remover",
   removeLink: "Remover liga\xE7\xE3o",
   resetColumns: "Repor colunas",
+  resetColumnWidths: "Repor largura das colunas",
   resize: "Mudar o tamanho",
   resizeColumn: "Redimensionar coluna",
   row: "Linha",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "Selecionar uma cor da tela",
   selectAllRows: "Selecionar todas as linhas",
   selectCell: "Selecionar c\xE9lula",
+  selectColumn: "Selecionar coluna",
   selected: "Selecionado",
   selectedDateLabel: (date) => `Selecionado: ${date}`,
   selectedRangeLabel: (range) => `Intervalo selecionado: ${range}`,

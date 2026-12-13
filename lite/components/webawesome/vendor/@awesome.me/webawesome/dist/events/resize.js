@@ -2,7 +2,7 @@
 import {
   WaResizeEvent
 } from "../chunks/chunk.DP5YIFD7.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaResizeEvent
 };

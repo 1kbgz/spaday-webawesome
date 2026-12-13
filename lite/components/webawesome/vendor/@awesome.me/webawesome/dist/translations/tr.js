@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/tr.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Kald\u0131r",
   removeLink: "Ba\u011Flant\u0131y\u0131 kald\u0131r",
   resetColumns: "S\xFCtunlar\u0131 s\u0131f\u0131rla",
+  resetColumnWidths: "S\xFCtun geni\u015Fliklerini s\u0131f\u0131rla",
   resize: "Yeniden boyutland\u0131r",
   resizeColumn: "S\xFCtunu yeniden boyutland\u0131r",
   row: "Sat\u0131r",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "Ekrandan bir renk se\xE7in",
   selectAllRows: "T\xFCm sat\u0131rlar\u0131 se\xE7",
   selectCell: "H\xFCcreyi se\xE7",
+  selectColumn: "S\xFCtunu se\xE7",
   selected: "Se\xE7ildi",
   selectedDateLabel: (date) => `Se\xE7ilen: ${date}`,
   selectedRangeLabel: (range) => `Se\xE7ilen aral\u0131k: ${range}`,

@@ -2,7 +2,7 @@
 import {
   WaAccordionCollapseEvent
 } from "../chunks/chunk.T6GGTYHD.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaAccordionCollapseEvent
 };

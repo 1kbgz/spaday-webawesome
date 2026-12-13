@@ -2,7 +2,7 @@
 import {
   WaSlideChangeEvent
 } from "../chunks/chunk.EF25YJJE.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaSlideChangeEvent
 };

@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/nl.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Verwijderen",
   removeLink: "Link verwijderen",
   resetColumns: "Kolommen herstellen",
+  resetColumnWidths: "Kolombreedtes herstellen",
   resize: "Formaat wijzigen",
   resizeColumn: "Kolombreedte wijzigen",
   row: "Rij",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "Selecteer een kleur van het scherm",
   selectAllRows: "Alle rijen selecteren",
   selectCell: "Cel selecteren",
+  selectColumn: "Kolom selecteren",
   selected: "Geselecteerd",
   selectedDateLabel: (date) => `Geselecteerd: ${date}`,
   selectedRangeLabel: (range) => `Geselecteerd bereik: ${range}`,

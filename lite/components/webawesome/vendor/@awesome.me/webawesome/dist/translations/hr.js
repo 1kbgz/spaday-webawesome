@@ -2,7 +2,7 @@
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/hr.ts
 var translation = {
@@ -266,6 +266,7 @@ var translation = {
   remove: "Makni",
   removeLink: "Ukloni poveznicu",
   resetColumns: "Vrati zadane stupce",
+  resetColumnWidths: "Vrati zadane \u0161irine stupaca",
   resize: "Promijeni veli\u010Dinu",
   resizeColumn: "Promijeni veli\u010Dinu stupca",
   row: "Redak",
@@ -290,6 +291,7 @@ var translation = {
   selectAColorFromTheScreen: "Odaberi boju sa ekrana",
   selectAllRows: "Odaberi sve retke",
   selectCell: "Odaberi \u0107eliju",
+  selectColumn: "Odaberi stupac",
   selected: "Odabrano",
   selectedDateLabel: (date) => `Odabrano: ${date}`,
   selectedRangeLabel: (range) => `Odabrani raspon: ${range}`,

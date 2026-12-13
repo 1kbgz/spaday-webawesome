@@ -2,7 +2,7 @@
 import {
   AutoplayController
 } from "../../chunks/chunk.6SNQOYNK.js";
-import "../../chunks/chunk.763SWQQU.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 export {
   AutoplayController
 };

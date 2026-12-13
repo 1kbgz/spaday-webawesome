@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/nn.ts
 var translation = {
@@ -217,6 +217,7 @@ var translation = {
   remove: "Fjern",
   removeLink: "Fjern lenkje",
   resetColumns: "Tilbakestill kolonnar",
+  resetColumnWidths: "Tilbakestill kolonnebreidder",
   resize: "Endre storleik",
   resizeColumn: "Endre kolonnebreidd",
   row: "Rad",
@@ -232,6 +233,7 @@ var translation = {
   selectAColorFromTheScreen: "Vel ein farge fr\xE5 skjermen",
   selectAllRows: "Vel alle radar",
   selectCell: "Vel celle",
+  selectColumn: "Vel kolonne",
   selected: "Vald",
   selectedDateLabel: (date) => `Vald: ${date}`,
   selectedRangeLabel: (range) => `Valt tidsrom: ${range}`,

@@ -2,7 +2,7 @@
 import {
   WaCompleteEvent
 } from "../chunks/chunk.D7J2HJDE.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 export {
   WaCompleteEvent
 };

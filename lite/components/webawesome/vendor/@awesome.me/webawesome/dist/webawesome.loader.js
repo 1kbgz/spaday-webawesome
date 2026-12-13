@@ -1,29 +1,29 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "./chunks/chunk.4IALDZ4Y.js";
+import "./chunks/chunk.K65GNEIB.js";
 import "./chunks/chunk.KJZB46P5.js";
 import "./chunks/chunk.N2TXQSKF.js";
-import {
-  serialize
-} from "./chunks/chunk.LRYJ2M5H.js";
 import "./chunks/chunk.KBS6YHTA.js";
 import {
   discover,
   preventTurboFouce,
   startLoader,
   stopLoader
-} from "./chunks/chunk.ZFSRFTCP.js";
+} from "./chunks/chunk.CJEX5BQL.js";
 import {
   allDefined
 } from "./chunks/chunk.K5PGSX5Q.js";
 import {
+  serialize
+} from "./chunks/chunk.LRYJ2M5H.js";
+import {
   registerCodeGrammar
-} from "./chunks/chunk.ANNJ3J2Z.js";
+} from "./chunks/chunk.IUXEJS5U.js";
 import {
   getAnimationNames,
   getEasingNames
-} from "./chunks/chunk.IUGEPFVM.js";
-import "./chunks/chunk.6TJ3RFTS.js";
-import "./chunks/chunk.N6MLWEOM.js";
+} from "./chunks/chunk.32UZACFC.js";
+import "./chunks/chunk.WY75TZF6.js";
+import "./chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "./chunks/chunk.HOKYDFUG.js";
@@ -31,11 +31,11 @@ import {
   registerIconLibrary,
   setDefaultIconFamily,
   unregisterIconLibrary
-} from "./chunks/chunk.BC3PCNTX.js";
-import "./chunks/chunk.L5A4HNJK.js";
+} from "./chunks/chunk.GQC6SCH2.js";
+import "./chunks/chunk.IBWPWE2X.js";
 import {
   getIconFolder
-} from "./chunks/chunk.JE7SQLHI.js";
+} from "./chunks/chunk.VTRXK6S6.js";
 import {
   getDefaultIconFamily,
   getDefaultIconVariant
@@ -48,8 +48,8 @@ import {
   setBasePath,
   setIconPath,
   setKitCode
-} from "./chunks/chunk.HGBRCPUS.js";
-import "./chunks/chunk.763SWQQU.js";
+} from "./chunks/chunk.NX2QTWKA.js";
+import "./chunks/chunk.BDMHJI3Z.js";
 export {
   allDefined,
   discover,

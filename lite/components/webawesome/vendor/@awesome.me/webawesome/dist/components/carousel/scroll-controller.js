@@ -5,7 +5,7 @@ import {
 import {
   prefersReducedMotion
 } from "../../chunks/chunk.JATN5J6W.js";
-import "../../chunks/chunk.763SWQQU.js";
+import "../../chunks/chunk.BDMHJI3Z.js";
 
 // src/components/carousel/scroll-controller.ts
 var ScrollController = class {

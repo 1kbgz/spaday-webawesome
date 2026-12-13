@@ -1,10 +1,10 @@
 /*! Copyright 2026 Fonticons, Inc. - https://webawesome.com/license */
-import "../chunks/chunk.6TJ3RFTS.js";
-import "../chunks/chunk.N6MLWEOM.js";
+import "../chunks/chunk.WY75TZF6.js";
+import "../chunks/chunk.ET5R3C46.js";
 import {
   registerTranslation
 } from "../chunks/chunk.HOKYDFUG.js";
-import "../chunks/chunk.763SWQQU.js";
+import "../chunks/chunk.BDMHJI3Z.js";
 
 // src/translations/fa.ts
 var translation = {
@@ -215,6 +215,7 @@ var translation = {
   remove: "\u062D\u0630\u0641",
   removeLink: "\u062D\u0630\u0641 \u067E\u06CC\u0648\u0646\u062F",
   resetColumns: "\u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0633\u062A\u0648\u0646\u200C\u0647\u0627",
+  resetColumnWidths: "\u0628\u0627\u0632\u0646\u0634\u0627\u0646\u06CC \u0639\u0631\u0636 \u0633\u062A\u0648\u0646\u200C\u0647\u0627",
   resize: "\u062A\u063A\u06CC\u06CC\u0631 \u0627\u0646\u062F\u0627\u0632\u0647",
   resizeColumn: "\u062A\u063A\u06CC\u06CC\u0631 \u0627\u0646\u062F\u0627\u0632\u0647 \u0633\u062A\u0648\u0646",
   row: "\u0631\u062F\u06CC\u0641",
@@ -230,6 +231,7 @@ var translation = {
   selectAColorFromTheScreen: "\u0627\u0646\u062A\u062E\u0627\u0628 \u06CC\u06A9 \u0631\u0646\u06AF \u0627\u0632 \u0635\u0641\u062D\u0647 \u0646\u0645\u0627\u06CC\u0634",
   selectAllRows: "\u0627\u0646\u062A\u062E\u0627\u0628 \u0647\u0645\u0647 \u0631\u062F\u06CC\u0641\u200C\u0647\u0627",
   selectCell: "\u0627\u0646\u062A\u062E\u0627\u0628 \u0633\u0644\u0648\u0644",
+  selectColumn: "\u0627\u0646\u062A\u062E\u0627\u0628 \u0633\u062A\u0648\u0646",
   selected: "\u0627\u0646\u062A\u062E\u0627\u0628\u200C\u0634\u062F\u0647",
   selectedDateLabel: (date) => `\u0627\u0646\u062A\u062E\u0627\u0628\u200C\u0634\u062F\u0647: ${date}`,
   selectedRangeLabel: (range) => `\u0628\u0627\u0632\u0647 \u0627\u0646\u062A\u062E\u0627\u0628\u200C\u0634\u062F\u0647: ${range}`,
