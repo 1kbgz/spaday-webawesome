@@ -9,6 +9,7 @@ from spaday.component import Child, Component
 __all__ = [
     "WaAccordion",
     "WaAccordionItem",
+    "WaAmbiance",
     "WaAnimatedImage",
     "WaAnimation",
     "WaAvatar",
@@ -23,9 +24,11 @@ __all__ = [
     "WaCarouselItem",
     "WaCheckbox",
     "WaCheckboxGroup",
+    "WaCodeHighlighter",
     "WaColorPicker",
     "WaComparison",
     "WaCopyButton",
+    "WaCounter",
     "WaDetails",
     "WaDialog",
     "WaDivider",
@@ -40,9 +43,12 @@ __all__ = [
     "WaInput",
     "WaIntersectionObserver",
     "WaKnownDate",
+    "WaLightbox",
+    "WaLightboxItem",
     "WaMarkdown",
     "WaMutationObserver",
     "WaNumberInput",
+    "WaNumberTicker",
     "WaOption",
     "WaOtpInput",
     "WaPage",
@@ -64,13 +70,18 @@ __all__ = [
     "WaSlider",
     "WaSpinner",
     "WaSplitPanel",
+    "WaStep",
+    "WaStepper",
     "WaSwitch",
     "WaTab",
     "WaTabGroup",
     "WaTabPanel",
     "WaTag",
+    "WaTagInput",
     "WaTextarea",
     "WaTimeInput",
+    "WaTimeline",
+    "WaTimelineItem",
     "WaToast",
     "WaToastItem",
     "WaTooltip",
@@ -101,14 +112,14 @@ class WaIcon(Component):
                 kind="string",
                 choices=(),
                 default=None,
-                description='The family of icons to choose from. For Font Awesome Free, valid options include `classic` and `brands`. For\nFont Awesome Pro subscribers, valid options include, `classic`, `sharp`, `duotone`, `sharp-duotone`, and `brands`.\nA valid kit code must be present to show pro icons via CDN. You can set `<html data-fa-kit-code="...">` to provide\none.',
+                description='The family of icons to choose from. For Font Awesome Free, valid options include `classic` and `brands`. For\nFont Awesome Pro subscribers, valid options include, `classic`, `sharp`, `duotone`, `sharp-duotone`, and `brands`.\nA valid kit code must be present to show pro icons via CDN. You can set `<html data-fa-kit-code="...">` to provide\none. Defaults to `classic` unless changed with `setDefaultIconFamily()` or `<html data-fa-family="...">`.',
             ),
             PropertySchema(
                 name="variant",
                 kind="string",
                 choices=(),
                 default=None,
-                description="The name of the icon's variant. For Font Awesome, valid options include `thin`, `light`, `regular`, and `solid` for\nthe `classic` and `sharp` families. Some variants require a Font Awesome Pro subscription. Custom icon libraries\nmay or may not use this property.",
+                description='The name of the icon\'s variant. For Font Awesome, valid options include `thin`, `light`, `regular`, and `solid` for\nthe `classic` and `sharp` families. Some variants require a Font Awesome Pro subscription. Custom icon libraries\nmay or may not use this property. For the default library, this defaults to `solid` unless changed with\n`setDefaultIconFamily()` or `<html data-fa-variant="...">`.',
             ),
             PropertySchema(
                 name="canvas",
@@ -210,6 +221,610 @@ class WaIcon(Component):
         )
 
 
+class WaPopup(Component):
+    """Popups declaratively anchor one element to another and keep them positioned together as the page scrolls or resizes. Primarily a low-level building block for popovers, dropdowns, and tooltips."""
+
+    tag = "wa-popup"
+    schema = ComponentSchema(
+        tag="wa-popup",
+        class_name="WaPopup",
+        summary="Popups declaratively anchor one element to another and keep them positioned together as the page scrolls or\nresizes. Primarily a low-level building block for popovers, dropdowns, and tooltips.",
+        props=(
+            PropertySchema(
+                name="anchor",
+                kind="json",
+                choices=(),
+                type_text="Element | string | VirtualElement",
+                default=None,
+                description="The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide the anchor\nelement `id`, a DOM element reference, or a `VirtualElement`. If the anchor lives inside the popup, use the\n`anchor` slot instead.",
+            ),
+            PropertySchema(
+                name="active",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Activates the positioning logic and shows the popup. When this attribute is removed, the positioning logic is torn\ndown and the popup will be hidden.",
+            ),
+            PropertySchema(
+                name="placement",
+                kind="enum",
+                choices=(
+                    "top",
+                    "top-start",
+                    "top-end",
+                    "bottom",
+                    "bottom-start",
+                    "bottom-end",
+                    "right",
+                    "right-start",
+                    "right-end",
+                    "left",
+                    "left-start",
+                    "left-end",
+                ),
+                default="top",
+                description="The preferred placement of the popup. Note that the actual placement will vary as configured to keep the\npanel inside of the viewport.",
+            ),
+            PropertySchema(
+                name="boundary",
+                kind="enum",
+                choices=("viewport", "scroll"),
+                default="viewport",
+                description="The bounding box to use for flipping, shifting, and auto-sizing.",
+            ),
+            PropertySchema(
+                name="distance",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The distance in pixels from which to offset the panel away from its anchor.",
+            ),
+            PropertySchema(
+                name="skidding",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The distance in pixels from which to offset the panel along its anchor.",
+            ),
+            PropertySchema(
+                name="arrow",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Attaches an arrow to the popup. The arrow's size and color can be customized using the `--arrow-size` and\n`--arrow-color` custom properties. For additional customizations, you can also target the arrow using\n`::part(arrow)` in your stylesheet.",
+            ),
+            PropertySchema(
+                name="arrow-placement",
+                kind="enum",
+                choices=("start", "end", "center", "anchor"),
+                default="anchor",
+                description="The placement of the arrow. The default is `anchor`, which will align the arrow as close to the center of the\nanchor as possible, considering available space and `arrow-padding`. A value of `start`, `end`, or `center` will\nalign the arrow to the start, end, or center of the popover instead.",
+            ),
+            PropertySchema(
+                name="arrow-padding",
+                kind="number",
+                choices=(),
+                default="10",
+                description="The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example,\nthis will prevent it from overflowing the corners.",
+            ),
+            PropertySchema(
+                name="flip",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="When set, placement of the popup will flip to the opposite site to keep it in view. You can use\n`flipFallbackPlacements` to further configure how the fallback placement is determined.",
+            ),
+            PropertySchema(
+                name="flip-fallback-placements",
+                kind="string",
+                choices=(),
+                default="",
+                description='If the preferred placement doesn\'t fit, popup will be tested in these fallback placements until one fits. Must be a\nstring of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip\nfallback strategy will be used instead.',
+            ),
+            PropertySchema(
+                name="flip-fallback-strategy",
+                kind="enum",
+                choices=("best-fit", "initial"),
+                default="best-fit",
+                description="When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether\nthe popup should be positioned using the best available fit based on available space or as it was initially\npreferred.",
+            ),
+            PropertySchema(
+                name="flipBoundary",
+                kind="json",
+                choices=(),
+                type_text="Element | Element[]",
+                default=None,
+                description="The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By\ndefault, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can\nchange the boundary by passing a reference to one or more elements to this property.",
+            ),
+            PropertySchema(
+                name="flip-padding",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The amount of padding, in pixels, to exceed before the flip behavior will occur.",
+            ),
+            PropertySchema(
+                name="shift",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Moves the popup along the axis to keep it in view when clipped.",
+            ),
+            PropertySchema(
+                name="shiftBoundary",
+                kind="json",
+                choices=(),
+                type_text="Element | Element[]",
+                default=None,
+                description="The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By\ndefault, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can\nchange the boundary by passing a reference to one or more elements to this property.",
+            ),
+            PropertySchema(
+                name="shift-padding",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The amount of padding, in pixels, to exceed before the shift behavior will occur.",
+            ),
+            PropertySchema(
+                name="auto-size",
+                kind="enum",
+                choices=("horizontal", "vertical", "both"),
+                default=None,
+                description="When set, this will cause the popup to automatically resize itself to prevent it from overflowing.",
+            ),
+            PropertySchema(
+                name="sync",
+                kind="enum",
+                choices=("width", "height", "both"),
+                default=None,
+                description="Syncs the popup's width or height to that of the anchor element.",
+            ),
+            PropertySchema(
+                name="autoSizeBoundary",
+                kind="json",
+                choices=(),
+                type_text="Element | Element[]",
+                default=None,
+                description="The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By\ndefault, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can\nchange the boundary by passing a reference to one or more elements to this property.",
+            ),
+            PropertySchema(
+                name="auto-size-padding",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The amount of padding, in pixels, to exceed before the auto-size behavior will occur.",
+            ),
+            PropertySchema(
+                name="hover-bridge",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description='When a gap exists between the anchor and the popup element, this option will add a "hover bridge" that fills the\ngap using an invisible element. This makes listening for events such as `mouseenter` and `mouseleave` more sane\nbecause the pointer never technically leaves the element. The hover bridge will only be drawn when the popover is\nactive.',
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=("wa-reposition",),
+        slots=("", "anchor"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        anchor: Any = None,
+        active: bool | None = None,
+        placement: Literal[
+            "top",
+            "top-start",
+            "top-end",
+            "bottom",
+            "bottom-start",
+            "bottom-end",
+            "right",
+            "right-start",
+            "right-end",
+            "left",
+            "left-start",
+            "left-end",
+        ]
+        | None = None,
+        boundary: Literal["viewport", "scroll"] | None = None,
+        distance: float | None = None,
+        skidding: float | None = None,
+        arrow: bool | None = None,
+        arrow_placement: Literal["start", "end", "center", "anchor"] | None = None,
+        arrow_padding: float | None = None,
+        flip: bool | None = None,
+        flip_fallback_placements: str | None = None,
+        flip_fallback_strategy: Literal["best-fit", "initial"] | None = None,
+        flipBoundary: Any = None,
+        flip_padding: float | None = None,
+        shift: bool | None = None,
+        shiftBoundary: Any = None,
+        shift_padding: float | None = None,
+        auto_size: Literal["horizontal", "vertical", "both"] | None = None,
+        sync: Literal["width", "height", "both"] | None = None,
+        autoSizeBoundary: Any = None,
+        auto_size_padding: float | None = None,
+        hover_bridge: bool | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "anchor": anchor,
+                "active": active,
+                "placement": placement,
+                "boundary": boundary,
+                "distance": distance,
+                "skidding": skidding,
+                "arrow": arrow,
+                "arrow-placement": arrow_placement,
+                "arrow-padding": arrow_padding,
+                "flip": flip,
+                "flip-fallback-placements": flip_fallback_placements,
+                "flip-fallback-strategy": flip_fallback_strategy,
+                "flipBoundary": flipBoundary,
+                "flip-padding": flip_padding,
+                "shift": shift,
+                "shiftBoundary": shiftBoundary,
+                "shift-padding": shift_padding,
+                "auto-size": auto_size,
+                "sync": sync,
+                "autoSizeBoundary": autoSizeBoundary,
+                "auto-size-padding": auto_size_padding,
+                "hover-bridge": hover_bridge,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaTooltip(Component):
+    """Tooltips display brief contextual information when the user hovers, focuses, or taps a target element."""
+
+    tag = "wa-tooltip"
+    schema = ComponentSchema(
+        tag="wa-tooltip",
+        class_name="WaTooltip",
+        summary="Tooltips display brief contextual information when the user hovers, focuses, or taps a target element.",
+        props=(
+            PropertySchema(
+                name="placement",
+                kind="enum",
+                choices=(
+                    "top",
+                    "top-start",
+                    "top-end",
+                    "right",
+                    "right-start",
+                    "right-end",
+                    "bottom",
+                    "bottom-start",
+                    "bottom-end",
+                    "left",
+                    "left-start",
+                    "left-end",
+                ),
+                default="top",
+                description="The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip\ninside of the viewport.",
+            ),
+            PropertySchema(
+                name="disabled", kind="boolean", choices=(), default="false", description="Disables the tooltip so it won't show when triggered."
+            ),
+            PropertySchema(
+                name="distance",
+                kind="number",
+                choices=(),
+                default="8",
+                description="The distance in pixels from which to offset the tooltip away from its target.",
+            ),
+            PropertySchema(
+                name="open",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Indicates whether or not the tooltip is open. You can use this in lieu of the show/hide methods.",
+            ),
+            PropertySchema(
+                name="skidding",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The distance in pixels from which to offset the tooltip along its target.",
+            ),
+            PropertySchema(
+                name="show-delay",
+                kind="number",
+                choices=(),
+                default="150",
+                description="The amount of time to wait before showing the tooltip when the user mouses in.",
+            ),
+            PropertySchema(
+                name="hide-delay",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The amount of time to wait before hiding the tooltip when the user mouses out.",
+            ),
+            PropertySchema(
+                name="trigger",
+                kind="string",
+                choices=(),
+                default="hover focus",
+                description="Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple\noptions can be passed by separating them with a space. When manual is used, the tooltip must be activated\nprogrammatically.",
+            ),
+            PropertySchema(name="without-arrow", kind="boolean", choices=(), default="false", description="Removes the arrow from the tooltip."),
+            PropertySchema(
+                name="for",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The `id` of the element the tooltip is attached to. The element must be in the same document or shadow root.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        fields=(PropertySchema(name="popup", kind="json", choices=(), type_text="WaPopup", default=None, description=None),),
+        events=("wa-show", "wa-after-show", "wa-hide", "wa-after-hide"),
+        slots=("",),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        placement: Literal[
+            "top",
+            "top-start",
+            "top-end",
+            "right",
+            "right-start",
+            "right-end",
+            "bottom",
+            "bottom-start",
+            "bottom-end",
+            "left",
+            "left-start",
+            "left-end",
+        ]
+        | None = None,
+        disabled: bool | None = None,
+        distance: float | None = None,
+        open: bool | None = None,
+        skidding: float | None = None,
+        show_delay: float | None = None,
+        hide_delay: float | None = None,
+        trigger: str | None = None,
+        without_arrow: bool | None = None,
+        for_: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "placement": placement,
+                "disabled": disabled,
+                "distance": distance,
+                "open": open,
+                "skidding": skidding,
+                "show-delay": show_delay,
+                "hide-delay": hide_delay,
+                "trigger": trigger,
+                "without-arrow": without_arrow,
+                "for": for_,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaCopyButton(Component):
+    """Copy buttons copy text to the clipboard when the user activates them. They provide built-in success and error feedback so users know the copy worked."""
+
+    tag = "wa-copy-button"
+    schema = ComponentSchema(
+        tag="wa-copy-button",
+        class_name="WaCopyButton",
+        summary="Copy buttons copy text to the clipboard when the user activates them. They provide built-in success and\nerror feedback so users know the copy worked.",
+        props=(
+            PropertySchema(name="value", kind="string", choices=(), default="", description="The text value to copy."),
+            PropertySchema(
+                name="from",
+                kind="string",
+                choices=(),
+                default="",
+                description='An id that references an element in the same document from which data will be copied. If both this and `value` are\npresent, this value will take precedence. By default, the target element\'s `textContent` will be copied. To copy an\nattribute, append the attribute name wrapped in square brackets, e.g. `from="el[value]"`. To copy a property,\nappend a dot and the property name, e.g. `from="el.value"`.',
+            ),
+            PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the copy button."),
+            PropertySchema(
+                name="copy-label",
+                kind="string",
+                choices=(),
+                default="",
+                description="A custom label to use as the accessible name and tooltip text in the default copy state.",
+            ),
+            PropertySchema(
+                name="success-label", kind="string", choices=(), default="", description="A custom label to show in the tooltip after copying."
+            ),
+            PropertySchema(
+                name="error-label",
+                kind="string",
+                choices=(),
+                default="",
+                description="A custom label to show in the tooltip when a copy error occurs.",
+            ),
+            PropertySchema(
+                name="feedback-duration",
+                kind="number",
+                choices=(),
+                default="1000",
+                description="The length of time to show feedback before restoring the default trigger.",
+            ),
+            PropertySchema(
+                name="tooltip-placement",
+                kind="enum",
+                choices=("top", "right", "bottom", "left"),
+                default="top",
+                description="The preferred placement of the tooltip.",
+            ),
+            PropertySchema(
+                name="tooltip",
+                kind="enum",
+                choices=("full", "copy", "none"),
+                default="full",
+                description="Controls the built-in tooltip. `full` (default) shows the tooltip on hover and focus and during copy feedback.\n`copy` keeps the tooltip silent on hover/focus and only shows it briefly to confirm a successful or failed copy.\n`none` disables the tooltip entirely. Applies to both the default and custom triggers.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        fields=(
+            PropertySchema(name="shadowTooltip", kind="json", choices=(), type_text="WaTooltip", default=None, description=None),
+            PropertySchema(name="isCopying", kind="boolean", choices=(), default="false", description=None),
+            PropertySchema(name="status", kind="enum", choices=("rest", "success", "error"), default="rest", description=None),
+            PropertySchema(name="hasCustomTrigger", kind="boolean", choices=(), default="false", description=None),
+        ),
+        events=("wa-copy", "wa-error"),
+        slots=("", "copy-icon", "success-icon", "error-icon"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        value: str | None = None,
+        from_: str | None = None,
+        disabled: bool | None = None,
+        copy_label: str | None = None,
+        success_label: str | None = None,
+        error_label: str | None = None,
+        feedback_duration: float | None = None,
+        tooltip_placement: Literal["top", "right", "bottom", "left"] | None = None,
+        tooltip: Literal["full", "copy", "none"] | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "value": value,
+                "from": from_,
+                "disabled": disabled,
+                "copy-label": copy_label,
+                "success-label": success_label,
+                "error-label": error_label,
+                "feedback-duration": feedback_duration,
+                "tooltip-placement": tooltip_placement,
+                "tooltip": tooltip,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaCodeHighlighter(Component):
+    """Code highlighters display syntax-highlighted code with a copy button. Use them for code samples, install commands, and configuration snippets."""
+
+    tag = "wa-code-highlighter"
+    schema = ComponentSchema(
+        tag="wa-code-highlighter",
+        class_name="WaCodeHighlighter",
+        summary="Code highlighters display syntax-highlighted code with a copy button. Use them for code samples, install\ncommands, and configuration snippets.",
+        props=(
+            PropertySchema(
+                name="code",
+                kind="string",
+                choices=(),
+                default="",
+                description="The code to display. It takes precedence over slotted content and renders verbatim, without dedenting. Use it when\nthe code is dynamic or when escaping slotted content is impractical.",
+            ),
+            PropertySchema(
+                name="language",
+                kind="string",
+                choices=(),
+                default="",
+                description="The language of the code, e.g. `html`, `css`, `js`, or `python`. Common languages are bundled and the rest load on\ndemand. Leave it empty to display plain text.",
+            ),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default="",
+                description='An accessible label for the code region. When omitted, a localized "Code" label is used.',
+            ),
+            PropertySchema(name="without-copy", kind="boolean", choices=(), default="false", description="Removes the copy button."),
+            PropertySchema(
+                name="without-dedent",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Preserves slotted code exactly as written instead of dedenting it, like a `<pre>` element. A single newline right\nafter the opening tag is ignored. Has no effect on the `code` property, which always renders verbatim.",
+            ),
+            PropertySchema(
+                name="wrap", kind="boolean", choices=(), default="false", description="Wraps long lines instead of scrolling horizontally."
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=("wa-load", "wa-error"),
+        slots=("",),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        code: str | None = None,
+        language: str | None = None,
+        label: str | None = None,
+        without_copy: bool | None = None,
+        without_dedent: bool | None = None,
+        wrap: bool | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "code": code,
+                "language": language,
+                "label": label,
+                "without-copy": without_copy,
+                "without-dedent": without_dedent,
+                "wrap": wrap,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaAccordionItem(Component):
     """Accordion items are used inside `<wa-accordion>` to create expandable sections with accessible headers."""
 
@@ -265,6 +880,268 @@ class WaAccordionItem(Component):
         )
 
 
+class WaSpinner(Component):
+    """Spinners indicate that an operation is in progress when the duration is unknown. Use them for loading states where a determinate progress bar isn't practical."""
+
+    tag = "wa-spinner"
+    schema = ComponentSchema(
+        tag="wa-spinner",
+        class_name="WaSpinner",
+        summary="Spinners indicate that an operation is in progress when the duration is unknown. Use them for loading states\nwhere a determinate progress bar isn't practical.",
+        props=(
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=(),
+        slots=(),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaStep(Component):
+    """Steps represent a single stage inside a `<wa-stepper>`, showing its position, label, and status."""
+
+    tag = "wa-step"
+    schema = ComponentSchema(
+        tag="wa-step",
+        class_name="WaStep",
+        summary="Steps represent a single stage inside a `<wa-stepper>`, showing its position, label, and status.",
+        props=(
+            PropertySchema(
+                name="name",
+                kind="string",
+                choices=(),
+                default="",
+                description="Identifies the step. Matched against the stepper's `active` attribute and used in events.",
+            ),
+            PropertySchema(
+                name="completed",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Marks the step done. Shows a checkmark instead of the step number.",
+            ),
+            PropertySchema(
+                name="loading",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Shows a loading indicator instead of the step number, e.g. while an async transition is in progress.",
+            ),
+            PropertySchema(
+                name="disabled",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Makes the step non-interactive. It can't be clicked or reached with `next()`/`goTo()`, and it renders as a\ndisabled button when the stepper is `clickable`.",
+            ),
+            PropertySchema(
+                name="variant",
+                kind="enum",
+                choices=("neutral", "brand", "success", "warning", "danger"),
+                default="brand",
+                description="Colors the step's marker with a semantic color. Upcoming `brand` steps keep a neutral outline so a default stepper\nreads quietly. The color is cosmetic; pair it with an icon in the `icon` slot and a clear label when a step needs\nto read as failed or flagged.",
+            ),
+            PropertySchema(
+                name="attention",
+                kind="enum",
+                choices=("none", "pulse", "bounce"),
+                default="none",
+                description="Adds an animation to the step's marker to draw attention to it, e.g. the step the user should do next.",
+            ),
+            PropertySchema(
+                name="with-description",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in a `description` element, so the server-rendered\nmarkup includes it before the component hydrates on the client.",
+            ),
+            PropertySchema(
+                name="active",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Draws the step as the stepper's current step. The parent `<wa-stepper>` sets this from its own `active`\nattribute, so you only need to set it yourself for SSR.",
+            ),
+            PropertySchema(name="role", kind="string", choices=(), default="listitem", description=None),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=(),
+        slots=("", "description", "icon"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        name: str | None = None,
+        completed: bool | None = None,
+        loading: bool | None = None,
+        disabled: bool | None = None,
+        variant: Literal["neutral", "brand", "success", "warning", "danger"] | None = None,
+        attention: Literal["none", "pulse", "bounce"] | None = None,
+        with_description: bool | None = None,
+        active: bool | None = None,
+        role: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "name": name,
+                "completed": completed,
+                "loading": loading,
+                "disabled": disabled,
+                "variant": variant,
+                "attention": attention,
+                "with-description": with_description,
+                "active": active,
+                "role": role,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaLightboxItem(Component):
+    """Lightbox items represent the individual images and videos shown in a lightbox. Each one wraps the thumbnail that opens it."""
+
+    tag = "wa-lightbox-item"
+    schema = ComponentSchema(
+        tag="wa-lightbox-item",
+        class_name="WaLightboxItem",
+        summary="Lightbox items represent the individual images and videos shown in a lightbox. Each one wraps the\nthumbnail that opens it.",
+        props=(
+            PropertySchema(
+                name="type",
+                kind="enum",
+                choices=("image", "video"),
+                default="image",
+                description="The kind of media the item shows in the lightbox. Videos show a play button over their thumbnail.",
+            ),
+            PropertySchema(
+                name="src",
+                kind="string",
+                choices=(),
+                default="",
+                description="The URL of the full-size image or video. The thumbnail links to it, so the item still works without JavaScript\nand when opened in a new tab.",
+            ),
+            PropertySchema(
+                name="srcset",
+                kind="string",
+                choices=(),
+                default="",
+                description="A set of image sources for the full-size image, in the same format as the `<img>` `srcset` attribute.",
+            ),
+            PropertySchema(
+                name="sizes",
+                kind="string",
+                choices=(),
+                default="",
+                description="The `sizes` to use with `srcset`. When omitted, the lightbox uses the viewport width, and the zoomed width once\nthe image is zoomed in.",
+            ),
+            PropertySchema(
+                name="alt",
+                kind="string",
+                choices=(),
+                default="",
+                description="Alternative text for the full-size media. Defaults to the slotted thumbnail's `alt`.",
+            ),
+            PropertySchema(
+                name="caption", kind="string", choices=(), default="", description="A plain text caption to show with the item in the lightbox."
+            ),
+            PropertySchema(
+                name="thumbnail",
+                kind="string",
+                choices=(),
+                default="",
+                description="The URL of a thumbnail to use in the lightbox's thumbnail strip and as a placeholder while the full-size media\nloads. Only needed when no `<img>` is slotted in.",
+            ),
+            PropertySchema(
+                name="width",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The intrinsic width of the full-size media in pixels. Set this with `height` so the lightbox can size the slide\nbefore the media loads.",
+            ),
+            PropertySchema(
+                name="height", kind="number", choices=(), default=None, description="The intrinsic height of the full-size media in pixels."
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=(),
+        slots=("", "play-icon"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        type: Literal["image", "video"] | None = None,
+        src: str | None = None,
+        srcset: str | None = None,
+        sizes: str | None = None,
+        alt: str | None = None,
+        caption: str | None = None,
+        thumbnail: str | None = None,
+        width: float | None = None,
+        height: float | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "type": type,
+                "src": src,
+                "srcset": srcset,
+                "sizes": sizes,
+                "alt": alt,
+                "caption": caption,
+                "thumbnail": thumbnail,
+                "width": width,
+                "height": height,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaCheckbox(Component):
     """Checkboxes let users toggle an option on or off, or select multiple items from a list. They also support an indeterminate state for partial selections in groups."""
 
@@ -287,7 +1164,7 @@ class WaCheckbox(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The checkbox's size.",
+                description="The checkbox's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the checkbox."),
             PropertySchema(
@@ -361,44 +1238,6 @@ class WaCheckbox(Component):
                 "hint": hint,
                 "name": name,
                 "custom-error": custom_error,
-                "dir": dir,
-                "lang": lang,
-                "did-ssr": did_ssr,
-            },
-            **props,
-        )
-
-
-class WaSpinner(Component):
-    """Spinners indicate that an operation is in progress when the duration is unknown. Use them for loading states where a determinate progress bar isn't practical."""
-
-    tag = "wa-spinner"
-    schema = ComponentSchema(
-        tag="wa-spinner",
-        class_name="WaSpinner",
-        summary="Spinners indicate that an operation is in progress when the duration is unknown. Use them for loading states\nwhere a determinate progress bar isn't practical.",
-        props=(
-            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
-        ),
-        events=(),
-        slots=(),
-    )
-
-    def __init__(
-        self,
-        *children: Child,
-        key: str | None = None,
-        dir: str | None = None,
-        lang: str | None = None,
-        did_ssr: Any = None,
-        **props: Any,
-    ) -> None:
-        super().__init__(
-            *children,
-            key=key,
-            props={
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -536,7 +1375,7 @@ class WaButton(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The button's size.",
+                description="The button's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="with-caret",
@@ -784,6 +1623,53 @@ class WaAccordion(Component):
                 "icon-placement": icon_placement,
                 "heading-level": heading_level,
                 "appearance": appearance,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaAmbiance(Component):
+    """Ambiance pulls a color palette from the image inside it and shares the colors with its content as CSS custom properties. Use it to color a music player, product card, or profile header to match its image."""
+
+    tag = "wa-ambiance"
+    schema = ComponentSchema(
+        tag="wa-ambiance",
+        class_name="WaAmbiance",
+        summary="Ambiance pulls a color palette from the image inside it and shares the colors with its content as CSS custom\nproperties. Use it to color a music player, product card, or profile header to match its image.",
+        props=(
+            PropertySchema(
+                name="recolor",
+                kind="enum",
+                choices=("brand",),
+                default=None,
+                description="Set to `brand` to recolor brand components, focus rings, links, and form controls inside with the image's accent\ncolor. Takes effect once colors are available.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=("wa-load", "wa-error"),
+        slots=("",),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        recolor: Literal["brand"] | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "recolor": recolor,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -1340,7 +2226,7 @@ class WaCallout(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The callout's size.",
+                description="The callout's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
@@ -1429,11 +2315,7 @@ class WaCard(Component):
                 description="Only required for SSR. Set to `true` if you're slotting in a `footer-actions` element so the server-rendered markup\nincludes the media before the component hydrates on the client.",
             ),
             PropertySchema(
-                name="orientation",
-                kind="enum",
-                choices=("horizontal", "vertical"),
-                default="vertical",
-                description="Renders the card's orientation *",
+                name="orientation", kind="enum", choices=("horizontal", "vertical"), default="vertical", description="The card's orientation."
             ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
@@ -1494,8 +2376,6 @@ class WaCarousel(Component):
                 default="false",
                 description="When set, allows the user to navigate the carousel in the same direction indefinitely.",
             ),
-            PropertySchema(name="slides", kind="number", choices=(), default="0", description=None),
-            PropertySchema(name="currentSlide", kind="number", choices=(), default="0", description=None),
             PropertySchema(name="navigation", kind="boolean", choices=(), default="false", description="When set, show the carousel's navigation."),
             PropertySchema(
                 name="pagination", kind="boolean", choices=(), default="false", description="When set, show the carousel's pagination indicators."
@@ -1545,6 +2425,16 @@ class WaCarousel(Component):
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+            PropertySchema(
+                name="slides", kind="number", choices=(), default="0", description="Retained for compatibility. Web Awesome 3.16 ignores this value."
+            ),
+            PropertySchema(
+                name="currentSlide",
+                kind="number",
+                choices=(),
+                default="0",
+                description="Retained for compatibility. Web Awesome 3.16 ignores this value.",
+            ),
         ),
         fields=(
             PropertySchema(name="activeSlide", kind="number", choices=(), default="0", description=None),
@@ -1561,8 +2451,6 @@ class WaCarousel(Component):
         *children: Child,
         key: str | None = None,
         loop: bool | None = None,
-        slides: float | None = None,
-        currentSlide: float | None = None,
         navigation: bool | None = None,
         pagination: bool | None = None,
         autoplay: bool | None = None,
@@ -1574,6 +2462,8 @@ class WaCarousel(Component):
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
+        slides: float | None = None,
+        currentSlide: float | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
@@ -1581,8 +2471,6 @@ class WaCarousel(Component):
             key=key,
             props={
                 "loop": loop,
-                "slides": slides,
-                "currentSlide": currentSlide,
                 "navigation": navigation,
                 "pagination": pagination,
                 "autoplay": autoplay,
@@ -1594,6 +2482,8 @@ class WaCarousel(Component):
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
+                "slides": slides,
+                "currentSlide": currentSlide,
             },
             **props,
         )
@@ -1634,7 +2524,7 @@ class WaCheckboxGroup(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default=None,
-                description="The group's size. When present, this size will be applied to all `<wa-checkbox>` and `<wa-switch>` items inside.",
+                description="The group's size. When present, this size will be applied to all `<wa-checkbox>` and `<wa-switch>` items inside. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="required",
@@ -1729,7 +2619,7 @@ class WaInput(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The input's size.",
+                description="The input's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="appearance",
@@ -1972,273 +2862,6 @@ class WaInput(Component):
         )
 
 
-class WaPopup(Component):
-    """Popups declaratively anchor one element to another and keep them positioned together as the page scrolls or resizes. Primarily a low-level building block for popovers, dropdowns, and tooltips."""
-
-    tag = "wa-popup"
-    schema = ComponentSchema(
-        tag="wa-popup",
-        class_name="WaPopup",
-        summary="Popups declaratively anchor one element to another and keep them positioned together as the page scrolls or\nresizes. Primarily a low-level building block for popovers, dropdowns, and tooltips.",
-        props=(
-            PropertySchema(
-                name="anchor",
-                kind="json",
-                choices=(),
-                type_text="Element | string | VirtualElement",
-                default=None,
-                description="The element the popup will be anchored to. If the anchor lives outside of the popup, you can provide the anchor\nelement `id`, a DOM element reference, or a `VirtualElement`. If the anchor lives inside the popup, use the\n`anchor` slot instead.",
-            ),
-            PropertySchema(
-                name="active",
-                kind="boolean",
-                choices=(),
-                default="false",
-                description="Activates the positioning logic and shows the popup. When this attribute is removed, the positioning logic is torn\ndown and the popup will be hidden.",
-            ),
-            PropertySchema(
-                name="placement",
-                kind="enum",
-                choices=(
-                    "top",
-                    "top-start",
-                    "top-end",
-                    "bottom",
-                    "bottom-start",
-                    "bottom-end",
-                    "right",
-                    "right-start",
-                    "right-end",
-                    "left",
-                    "left-start",
-                    "left-end",
-                ),
-                default="top",
-                description="The preferred placement of the popup. Note that the actual placement will vary as configured to keep the\npanel inside of the viewport.",
-            ),
-            PropertySchema(
-                name="boundary",
-                kind="enum",
-                choices=("viewport", "scroll"),
-                default="viewport",
-                description="The bounding box to use for flipping, shifting, and auto-sizing.",
-            ),
-            PropertySchema(
-                name="distance",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The distance in pixels from which to offset the panel away from its anchor.",
-            ),
-            PropertySchema(
-                name="skidding",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The distance in pixels from which to offset the panel along its anchor.",
-            ),
-            PropertySchema(
-                name="arrow",
-                kind="boolean",
-                choices=(),
-                default="false",
-                description="Attaches an arrow to the popup. The arrow's size and color can be customized using the `--arrow-size` and\n`--arrow-color` custom properties. For additional customizations, you can also target the arrow using\n`::part(arrow)` in your stylesheet.",
-            ),
-            PropertySchema(
-                name="arrow-placement",
-                kind="enum",
-                choices=("start", "end", "center", "anchor"),
-                default="anchor",
-                description="The placement of the arrow. The default is `anchor`, which will align the arrow as close to the center of the\nanchor as possible, considering available space and `arrow-padding`. A value of `start`, `end`, or `center` will\nalign the arrow to the start, end, or center of the popover instead.",
-            ),
-            PropertySchema(
-                name="arrow-padding",
-                kind="number",
-                choices=(),
-                default="10",
-                description="The amount of padding between the arrow and the edges of the popup. If the popup has a border-radius, for example,\nthis will prevent it from overflowing the corners.",
-            ),
-            PropertySchema(
-                name="flip",
-                kind="boolean",
-                choices=(),
-                default="false",
-                description="When set, placement of the popup will flip to the opposite site to keep it in view. You can use\n`flipFallbackPlacements` to further configure how the fallback placement is determined.",
-            ),
-            PropertySchema(
-                name="flip-fallback-placements",
-                kind="string",
-                choices=(),
-                default="",
-                description='If the preferred placement doesn\'t fit, popup will be tested in these fallback placements until one fits. Must be a\nstring of any number of placements separated by a space, e.g. "top bottom left". If no placement fits, the flip\nfallback strategy will be used instead.',
-            ),
-            PropertySchema(
-                name="flip-fallback-strategy",
-                kind="enum",
-                choices=("best-fit", "initial"),
-                default="best-fit",
-                description="When neither the preferred placement nor the fallback placements fit, this value will be used to determine whether\nthe popup should be positioned using the best available fit based on available space or as it was initially\npreferred.",
-            ),
-            PropertySchema(
-                name="flipBoundary",
-                kind="json",
-                choices=(),
-                type_text="Element | Element[]",
-                default=None,
-                description="The flip boundary describes clipping element(s) that overflow will be checked relative to when flipping. By\ndefault, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can\nchange the boundary by passing a reference to one or more elements to this property.",
-            ),
-            PropertySchema(
-                name="flip-padding",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The amount of padding, in pixels, to exceed before the flip behavior will occur.",
-            ),
-            PropertySchema(
-                name="shift",
-                kind="boolean",
-                choices=(),
-                default="false",
-                description="Moves the popup along the axis to keep it in view when clipped.",
-            ),
-            PropertySchema(
-                name="shiftBoundary",
-                kind="json",
-                choices=(),
-                type_text="Element | Element[]",
-                default=None,
-                description="The shift boundary describes clipping element(s) that overflow will be checked relative to when shifting. By\ndefault, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can\nchange the boundary by passing a reference to one or more elements to this property.",
-            ),
-            PropertySchema(
-                name="shift-padding",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The amount of padding, in pixels, to exceed before the shift behavior will occur.",
-            ),
-            PropertySchema(
-                name="auto-size",
-                kind="enum",
-                choices=("horizontal", "vertical", "both"),
-                default=None,
-                description="When set, this will cause the popup to automatically resize itself to prevent it from overflowing.",
-            ),
-            PropertySchema(
-                name="sync",
-                kind="enum",
-                choices=("width", "height", "both"),
-                default=None,
-                description="Syncs the popup's width or height to that of the anchor element.",
-            ),
-            PropertySchema(
-                name="autoSizeBoundary",
-                kind="json",
-                choices=(),
-                type_text="Element | Element[]",
-                default=None,
-                description="The auto-size boundary describes clipping element(s) that overflow will be checked relative to when resizing. By\ndefault, the boundary includes overflow ancestors that will cause the element to be clipped. If needed, you can\nchange the boundary by passing a reference to one or more elements to this property.",
-            ),
-            PropertySchema(
-                name="auto-size-padding",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The amount of padding, in pixels, to exceed before the auto-size behavior will occur.",
-            ),
-            PropertySchema(
-                name="hover-bridge",
-                kind="boolean",
-                choices=(),
-                default="false",
-                description='When a gap exists between the anchor and the popup element, this option will add a "hover bridge" that fills the\ngap using an invisible element. This makes listening for events such as `mouseenter` and `mouseleave` more sane\nbecause the pointer never technically leaves the element. The hover bridge will only be drawn when the popover is\nactive.',
-            ),
-            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
-        ),
-        events=("wa-reposition",),
-        slots=("", "anchor"),
-    )
-
-    def __init__(
-        self,
-        *children: Child,
-        key: str | None = None,
-        anchor: Any = None,
-        active: bool | None = None,
-        placement: Literal[
-            "top",
-            "top-start",
-            "top-end",
-            "bottom",
-            "bottom-start",
-            "bottom-end",
-            "right",
-            "right-start",
-            "right-end",
-            "left",
-            "left-start",
-            "left-end",
-        ]
-        | None = None,
-        boundary: Literal["viewport", "scroll"] | None = None,
-        distance: float | None = None,
-        skidding: float | None = None,
-        arrow: bool | None = None,
-        arrow_placement: Literal["start", "end", "center", "anchor"] | None = None,
-        arrow_padding: float | None = None,
-        flip: bool | None = None,
-        flip_fallback_placements: str | None = None,
-        flip_fallback_strategy: Literal["best-fit", "initial"] | None = None,
-        flipBoundary: Any = None,
-        flip_padding: float | None = None,
-        shift: bool | None = None,
-        shiftBoundary: Any = None,
-        shift_padding: float | None = None,
-        auto_size: Literal["horizontal", "vertical", "both"] | None = None,
-        sync: Literal["width", "height", "both"] | None = None,
-        autoSizeBoundary: Any = None,
-        auto_size_padding: float | None = None,
-        hover_bridge: bool | None = None,
-        dir: str | None = None,
-        lang: str | None = None,
-        did_ssr: Any = None,
-        **props: Any,
-    ) -> None:
-        super().__init__(
-            *children,
-            key=key,
-            props={
-                "anchor": anchor,
-                "active": active,
-                "placement": placement,
-                "boundary": boundary,
-                "distance": distance,
-                "skidding": skidding,
-                "arrow": arrow,
-                "arrow-placement": arrow_placement,
-                "arrow-padding": arrow_padding,
-                "flip": flip,
-                "flip-fallback-placements": flip_fallback_placements,
-                "flip-fallback-strategy": flip_fallback_strategy,
-                "flipBoundary": flipBoundary,
-                "flip-padding": flip_padding,
-                "shift": shift,
-                "shiftBoundary": shiftBoundary,
-                "shift-padding": shift_padding,
-                "auto-size": auto_size,
-                "sync": sync,
-                "autoSizeBoundary": autoSizeBoundary,
-                "auto-size-padding": auto_size_padding,
-                "hover-bridge": hover_bridge,
-                "dir": dir,
-                "lang": lang,
-                "did-ssr": did_ssr,
-            },
-            **props,
-        )
-
-
 class WaColorPicker(Component):
     """Color pickers let users choose a color from a visual palette or by entering a value. They support HEX, RGB, HSL, and HSV formats with optional alpha channel and swatch presets."""
 
@@ -2274,7 +2897,7 @@ class WaColorPicker(Component):
                 kind="string",
                 choices=(),
                 default="",
-                description="The color picker's label. This will not be displayed, but it will be announced by assistive devices. If you need to\ndisplay HTML, you can use the `label` slot` instead.",
+                description="The color picker's label. This will not be displayed, but it will be announced by assistive devices. If you need to\ndisplay HTML, you can use the `label` slot instead.",
             ),
             PropertySchema(
                 name="hint",
@@ -2295,7 +2918,7 @@ class WaColorPicker(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="Determines the size of the color picker's trigger",
+                description="Determines the size of the color picker's trigger. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="placement",
@@ -2482,119 +3105,94 @@ class WaComparison(Component):
         )
 
 
-class WaTooltip(Component):
-    """Tooltips display brief contextual information when the user hovers, focuses, or taps a target element."""
+class WaCounter(Component):
+    """Counters count down to a date or up from one, ticking through years, months, days, and smaller units. Use them for launch countdowns, sale timers, and showing how long something has been running."""
 
-    tag = "wa-tooltip"
+    tag = "wa-counter"
     schema = ComponentSchema(
-        tag="wa-tooltip",
-        class_name="WaTooltip",
-        summary="Tooltips display brief contextual information when the user hovers, focuses, or taps a target element.",
+        tag="wa-counter",
+        class_name="WaCounter",
+        summary="Counters count down to a date or up from one, ticking through years, months, days, and smaller units. Use\nthem for launch countdowns, sale timers, and showing how long something has been running.",
         props=(
             PropertySchema(
-                name="placement",
-                kind="enum",
-                choices=(
-                    "top",
-                    "top-start",
-                    "top-end",
-                    "right",
-                    "right-start",
-                    "right-end",
-                    "bottom",
-                    "bottom-start",
-                    "bottom-end",
-                    "left",
-                    "left-start",
-                    "left-end",
-                ),
-                default="top",
-                description="The preferred placement of the tooltip. Note that the actual placement may vary as needed to keep the tooltip\ninside of the viewport.",
+                name="date",
+                kind="json",
+                choices=(),
+                type_text="Date | string",
+                default=None,
+                description="The date to count down to, or up from. When passing a string, it's strongly recommended to use the ISO 8601 format\nto ensure timezones are handled correctly. To convert a date to this format in JavaScript, use\n[`date.toISOString()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date/toISOString).\nWhen omitted, the counter counts down from `duration`, or up from the moment it starts when `direction` is `up`.",
             ),
             PropertySchema(
-                name="disabled", kind="boolean", choices=(), default="false", description="Disables the tooltip so it won't show when triggered."
-            ),
-            PropertySchema(
-                name="distance",
+                name="duration",
                 kind="number",
                 choices=(),
-                default="8",
-                description="The distance in pixels from which to offset the tooltip away from its target.",
+                default=None,
+                description="The number of milliseconds to count down from, starting when the counter is added to the page. Changing it starts\nthe countdown over. Ignored when `date` is set or `direction` is `up`.",
             ),
             PropertySchema(
-                name="open",
+                name="direction",
+                kind="enum",
+                choices=("down", "up"),
+                default="down",
+                description="The direction to count. Use `down` to count down to the date and `up` to count up from it.",
+            ),
+            PropertySchema(
+                name="label", kind="string", choices=(), default="", description="A label that describes the counter to assistive devices."
+            ),
+            PropertySchema(
+                name="largest-unit",
+                kind="json",
+                choices=(),
+                type_text="CounterUnit",
+                default="days",
+                description="The largest unit to show. Time beyond it rolls up into it, so two days show as 48 hours when this is `hours`. Units\nat zero ahead of the first non-zero unit are hidden unless `without-labels` is set. Falls back to the default range\nwhen either unit is invalid or the smallest unit is larger than the largest.",
+            ),
+            PropertySchema(
+                name="smallest-unit",
+                kind="json",
+                choices=(),
+                type_text="CounterUnit",
+                default="seconds",
+                description="The smallest unit to show. Time below it is dropped. Falls back to the default range when either unit is invalid or\nthe smallest unit is larger than the largest.",
+            ),
+            PropertySchema(
+                name="format",
+                kind="enum",
+                choices=("long", "short", "narrow"),
+                default="long",
+                description="The formatting style of the unit labels.",
+            ),
+            PropertySchema(name="without-labels", kind="boolean", choices=(), default="false", description="Hides the unit labels."),
+            PropertySchema(name="delimiter", kind="string", choices=(), default="", description="Text to show between units, such as `:`."),
+            PropertySchema(
+                name="paused",
                 kind="boolean",
                 choices=(),
                 default="false",
-                description="Indicates whether or not the tooltip is open. You can use this in lieu of the show/hide methods.",
+                description="Pauses the counter. When it's removed, counting continues from the time shown.",
             ),
-            PropertySchema(
-                name="skidding",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The distance in pixels from which to offset the tooltip along its target.",
-            ),
-            PropertySchema(
-                name="show-delay",
-                kind="number",
-                choices=(),
-                default="150",
-                description="The amount of time to wait before showing the tooltip when the user mouses in.",
-            ),
-            PropertySchema(
-                name="hide-delay",
-                kind="number",
-                choices=(),
-                default="0",
-                description="The amount of time to wait before hiding the tooltip when the user mouses out.",
-            ),
-            PropertySchema(
-                name="trigger",
-                kind="string",
-                choices=(),
-                default="hover focus",
-                description="Controls how the tooltip is activated. Possible options include `click`, `hover`, `focus`, and `manual`. Multiple\noptions can be passed by separating them with a space. When manual is used, the tooltip must be activated\nprogrammatically.",
-            ),
-            PropertySchema(name="without-arrow", kind="boolean", choices=(), default="false", description="Removes the arrow from the tooltip."),
-            PropertySchema(name="for", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
         ),
-        fields=(PropertySchema(name="popup", kind="json", choices=(), type_text="WaPopup", default=None, description=None),),
-        events=("wa-show", "wa-after-show", "wa-hide", "wa-after-hide"),
-        slots=("",),
+        events=("wa-finish",),
+        slots=("years", "months", "days", "hours", "minutes", "seconds", "finished"),
     )
 
     def __init__(
         self,
         *children: Child,
         key: str | None = None,
-        placement: Literal[
-            "top",
-            "top-start",
-            "top-end",
-            "right",
-            "right-start",
-            "right-end",
-            "bottom",
-            "bottom-start",
-            "bottom-end",
-            "left",
-            "left-start",
-            "left-end",
-        ]
-        | None = None,
-        disabled: bool | None = None,
-        distance: float | None = None,
-        open: bool | None = None,
-        skidding: float | None = None,
-        show_delay: float | None = None,
-        hide_delay: float | None = None,
-        trigger: str | None = None,
-        without_arrow: bool | None = None,
-        for_: str | None = None,
+        date: Any = None,
+        duration: float | None = None,
+        direction: Literal["down", "up"] | None = None,
+        label: str | None = None,
+        largest_unit: Any = None,
+        smallest_unit: Any = None,
+        format: Literal["long", "short", "narrow"] | None = None,
+        without_labels: bool | None = None,
+        delimiter: str | None = None,
+        paused: bool | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
@@ -2604,125 +3202,16 @@ class WaTooltip(Component):
             *children,
             key=key,
             props={
-                "placement": placement,
-                "disabled": disabled,
-                "distance": distance,
-                "open": open,
-                "skidding": skidding,
-                "show-delay": show_delay,
-                "hide-delay": hide_delay,
-                "trigger": trigger,
-                "without-arrow": without_arrow,
-                "for": for_,
-                "dir": dir,
-                "lang": lang,
-                "did-ssr": did_ssr,
-            },
-            **props,
-        )
-
-
-class WaCopyButton(Component):
-    """Copy buttons copy text to the clipboard when the user activates them. They provide built-in success and error feedback so users know the copy worked."""
-
-    tag = "wa-copy-button"
-    schema = ComponentSchema(
-        tag="wa-copy-button",
-        class_name="WaCopyButton",
-        summary="Copy buttons copy text to the clipboard when the user activates them. They provide built-in success and\nerror feedback so users know the copy worked.",
-        props=(
-            PropertySchema(name="value", kind="string", choices=(), default="", description="The text value to copy."),
-            PropertySchema(
-                name="from",
-                kind="string",
-                choices=(),
-                default="",
-                description='An id that references an element in the same document from which data will be copied. If both this and `value` are\npresent, this value will take precedence. By default, the target element\'s `textContent` will be copied. To copy an\nattribute, append the attribute name wrapped in square brackets, e.g. `from="el[value]"`. To copy a property,\nappend a dot and the property name, e.g. `from="el.value"`.',
-            ),
-            PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the copy button."),
-            PropertySchema(
-                name="copy-label",
-                kind="string",
-                choices=(),
-                default="",
-                description="A custom label to use as the accessible name and tooltip text in the default copy state.",
-            ),
-            PropertySchema(
-                name="success-label", kind="string", choices=(), default="", description="A custom label to show in the tooltip after copying."
-            ),
-            PropertySchema(
-                name="error-label",
-                kind="string",
-                choices=(),
-                default="",
-                description="A custom label to show in the tooltip when a copy error occurs.",
-            ),
-            PropertySchema(
-                name="feedback-duration",
-                kind="number",
-                choices=(),
-                default="1000",
-                description="The length of time to show feedback before restoring the default trigger.",
-            ),
-            PropertySchema(
-                name="tooltip-placement",
-                kind="enum",
-                choices=("top", "right", "bottom", "left"),
-                default="top",
-                description="The preferred placement of the tooltip.",
-            ),
-            PropertySchema(
-                name="tooltip",
-                kind="enum",
-                choices=("full", "copy", "none"),
-                default="full",
-                description="Controls the built-in tooltip. `full` (default) shows the tooltip on hover and focus and during copy feedback.\n`copy` keeps the tooltip silent on hover/focus and only shows it briefly to confirm a successful or failed copy.\n`none` disables the tooltip entirely. Applies to both the default and custom triggers.",
-            ),
-            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
-        ),
-        fields=(
-            PropertySchema(name="shadowTooltip", kind="json", choices=(), type_text="WaTooltip", default=None, description=None),
-            PropertySchema(name="isCopying", kind="boolean", choices=(), default="false", description=None),
-            PropertySchema(name="status", kind="enum", choices=("rest", "success", "error"), default="rest", description=None),
-            PropertySchema(name="hasCustomTrigger", kind="boolean", choices=(), default="false", description=None),
-        ),
-        events=("wa-copy", "wa-error"),
-        slots=("", "copy-icon", "success-icon", "error-icon"),
-    )
-
-    def __init__(
-        self,
-        *children: Child,
-        key: str | None = None,
-        value: str | None = None,
-        from_: str | None = None,
-        disabled: bool | None = None,
-        copy_label: str | None = None,
-        success_label: str | None = None,
-        error_label: str | None = None,
-        feedback_duration: float | None = None,
-        tooltip_placement: Literal["top", "right", "bottom", "left"] | None = None,
-        tooltip: Literal["full", "copy", "none"] | None = None,
-        dir: str | None = None,
-        lang: str | None = None,
-        did_ssr: Any = None,
-        **props: Any,
-    ) -> None:
-        super().__init__(
-            *children,
-            key=key,
-            props={
-                "value": value,
-                "from": from_,
-                "disabled": disabled,
-                "copy-label": copy_label,
-                "success-label": success_label,
-                "error-label": error_label,
-                "feedback-duration": feedback_duration,
-                "tooltip-placement": tooltip_placement,
-                "tooltip": tooltip,
+                "date": date,
+                "duration": duration,
+                "direction": direction,
+                "label": label,
+                "largest-unit": largest_unit,
+                "smallest-unit": smallest_unit,
+                "format": format,
+                "without-labels": without_labels,
+                "delimiter": delimiter,
+                "paused": paused,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -2835,7 +3324,7 @@ class WaDialog(Component):
                 kind="string",
                 choices=(),
                 default="",
-                description="The dialog's label as displayed in the header. You should always include a relevant label, as it is required for\nproper accessibility. If you need to display HTML, use the `label` slot instead.",
+                description="The dialog's label as displayed in the header. You should always include a relevant label, as it is required for\nproper accessibility. If you need to display HTML, use the `label` slot instead. When `without-header` is set,\nonly the attribute provides the dialog's accessible name.",
             ),
             PropertySchema(
                 name="without-header",
@@ -2858,6 +3347,13 @@ class WaDialog(Component):
                 default="false",
                 description="Only required for SSR. Set to `true` if you're slotting in a `footer` element so the server-rendered markup\nincludes the footer before the component hydrates on the client.",
             ),
+            PropertySchema(
+                name="with-label",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in a `label` element so the server-rendered markup names\nthe dialog before the component hydrates on the client.",
+            ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
@@ -2875,6 +3371,7 @@ class WaDialog(Component):
         without_header: bool | None = None,
         light_dismiss: bool | None = None,
         with_footer: bool | None = None,
+        with_label: bool | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
@@ -2889,6 +3386,7 @@ class WaDialog(Component):
                 "without-header": without_header,
                 "light-dismiss": light_dismiss,
                 "with-footer": with_footer,
+                "with-label": with_label,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -2913,12 +3411,26 @@ class WaDivider(Component):
                 default="horizontal",
                 description="Sets the divider's orientation.",
             ),
+            PropertySchema(
+                name="with-label",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in a label so the server-rendered markup includes the\nlabel's layout before the component hydrates on the client.",
+            ),
+            PropertySchema(
+                name="label-placement",
+                kind="enum",
+                choices=("start", "center", "end"),
+                default="center",
+                description="Where the label sits along the divider.",
+            ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
         ),
         events=(),
-        slots=(),
+        slots=("",),
     )
 
     def __init__(
@@ -2926,6 +3438,8 @@ class WaDivider(Component):
         *children: Child,
         key: str | None = None,
         orientation: Literal["horizontal", "vertical"] | None = None,
+        with_label: bool | None = None,
+        label_placement: Literal["start", "center", "end"] | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
@@ -2936,6 +3450,8 @@ class WaDivider(Component):
             key=key,
             props={
                 "orientation": orientation,
+                "with-label": with_label,
+                "label-placement": label_placement,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -2965,7 +3481,7 @@ class WaDrawer(Component):
                 kind="string",
                 choices=(),
                 default="",
-                description="The drawer's label as displayed in the header. You should always include a relevant label, as it is required for\nproper accessibility. If you need to display HTML, use the `label` slot instead.",
+                description="The drawer's label as displayed in the header. You should always include a relevant label, as it is required for\nproper accessibility. If you need to display HTML, use the `label` slot instead. When `without-header` is set,\nonly the attribute provides the drawer's accessible name.",
             ),
             PropertySchema(
                 name="placement",
@@ -2995,18 +3511,16 @@ class WaDrawer(Component):
                 default="false",
                 description="Only required for SSR. Set to `true` if you're slotting in a `footer` element so the server-rendered markup\nincludes the footer before the component hydrates on the client.",
             ),
+            PropertySchema(
+                name="with-label",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in a `label` element so the server-rendered markup names\nthe drawer before the component hydrates on the client.",
+            ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
-        ),
-        fields=(
-            PropertySchema(
-                name="modal",
-                kind="json",
-                choices=(),
-                default=None,
-                description="Exposes the internal modal utility that controls focus trapping. To temporarily disable focus trapping and allow third-party modals spawned from an active Shoelace modal, call `modal.activateExternal()` when the third-party modal opens. Upon closing, call `modal.deactivateExternal()` to restore Shoelace's focus trapping.",
-            ),
         ),
         events=("wa-show", "wa-after-show", "wa-hide", "wa-after-hide"),
         slots=("", "label", "header-actions", "footer"),
@@ -3022,6 +3536,7 @@ class WaDrawer(Component):
         without_header: bool | None = None,
         light_dismiss: bool | None = None,
         with_footer: bool | None = None,
+        with_label: bool | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
@@ -3037,6 +3552,7 @@ class WaDrawer(Component):
                 "without-header": without_header,
                 "light-dismiss": light_dismiss,
                 "with-footer": with_footer,
+                "with-label": with_label,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -3080,6 +3596,34 @@ class WaDropdownItem(Component):
             ),
             PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the dropdown item."),
             PropertySchema(name="submenuOpen", kind="boolean", choices=(), default="false", description="Whether the submenu is currently open."),
+            PropertySchema(
+                name="href",
+                kind="string",
+                choices=(),
+                default=None,
+                description="When set, selecting the item will navigate to this URL. The item remains a menu item for assistive devices, so\nmake sure the label describes where the link goes. Ignored when the item has a submenu.",
+            ),
+            PropertySchema(
+                name="target",
+                kind="enum",
+                choices=("_blank", "_parent", "_self", "_top"),
+                default=None,
+                description="Tells the browser where to open the link. Only used when `href` is present.",
+            ),
+            PropertySchema(
+                name="rel",
+                kind="string",
+                choices=(),
+                default=None,
+                description="When using `href`, this attribute will map to the underlying link's `rel` attribute.",
+            ),
+            PropertySchema(
+                name="download",
+                kind="string",
+                choices=(),
+                default=None,
+                description="Tells the browser to download the linked file as this filename. Only used when `href` is present.",
+            ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
@@ -3098,6 +3642,10 @@ class WaDropdownItem(Component):
         checked: bool | None = None,
         disabled: bool | None = None,
         submenuOpen: bool | None = None,
+        href: str | None = None,
+        target: Literal["_blank", "_parent", "_self", "_top"] | None = None,
+        rel: str | None = None,
+        download: str | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
@@ -3113,6 +3661,10 @@ class WaDropdownItem(Component):
                 "checked": checked,
                 "disabled": disabled,
                 "submenuOpen": submenuOpen,
+                "href": href,
+                "target": target,
+                "rel": rel,
+                "download": download,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -3136,7 +3688,7 @@ class WaDropdown(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The dropdown's size.",
+                description="The dropdown's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="placement",
@@ -3493,7 +4045,7 @@ class WaInclude(Component):
                 kind="string",
                 choices=(),
                 default=None,
-                description="The location of the content to include. This can be a URL to an HTML file, a same-page reference to an element's id\n(e.g. `#my-id`), or a URL with a fragment that targets an element's id within the fetched file\n(e.g. `/partials.html#my-id`). When targeting an element by id, its content is cloned. If the target is a\n`<template>`, its child nodes are cloned. Be sure you trust the content you are including as it will be executed as\ncode and can result in XSS attacks.",
+                description="The location of the content to include. This can be a URL to an HTML file, a same-page reference to an element's id\n(e.g. `#my-id`), or a URL with a fragment that targets an element's id within the fetched file\n(e.g. `/partials.html#my-id`). When targeting an element by id, its content is cloned. If the target is a\n`<template>`, its child nodes are cloned. Set `without-fragment` to include the whole file regardless of the hash.\nBe sure you trust the content you are including as it will be executed as code and can result in XSS attacks.",
             ),
             PropertySchema(
                 name="mode", kind="enum", choices=("cors", "no-cors", "same-origin"), default="cors", description="The fetch mode to use."
@@ -3504,6 +4056,13 @@ class WaInclude(Component):
                 choices=(),
                 default="false",
                 description="Allows included scripts to be executed. Be sure you trust the content you are including as it will be executed as\ncode and can result in XSS attacks.",
+            ),
+            PropertySchema(
+                name="without-fragment",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Includes the whole fetched file and ignores the hash in `src`. Has no effect on same-page `#id` references.",
             ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
@@ -3520,6 +4079,7 @@ class WaInclude(Component):
         src: str | None = None,
         mode: Literal["cors", "no-cors", "same-origin"] | None = None,
         allow_scripts: bool | None = None,
+        without_fragment: bool | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
@@ -3532,6 +4092,7 @@ class WaInclude(Component):
                 "src": src,
                 "mode": mode,
                 "allow-scripts": allow_scripts,
+                "without-fragment": without_fragment,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
@@ -3621,13 +4182,13 @@ class WaIntersectionObserver(Component):
 
 
 class WaKnownDate(Component):
-    """Known dates let users enter dates they already know - birthdays, expirations, document dates - through three separate day, month, and year fields shown in the locale's natural order."""
+    """Known dates let users enter dates they already know, like birthdays and expirations, in separate day, month, and year fields."""
 
     tag = "wa-known-date"
     schema = ComponentSchema(
         tag="wa-known-date",
         class_name="WaKnownDate",
-        summary="Known dates let users enter dates they already know - birthdays, expirations, document\ndates - through three separate day, month, and year fields shown in the locale's natural order.",
+        summary="Known dates let users enter dates they already know, like birthdays and expirations, in separate day, month,\nand year fields.",
         props=(
             PropertySchema(name="name", kind="string", choices=(), default="", description="The name submitted with form data."),
             PropertySchema(name="value", kind="string", choices=(), default=None, description="The default value used for form reset."),
@@ -3638,11 +4199,10 @@ class WaKnownDate(Component):
             PropertySchema(name="readonly", kind="boolean", choices=(), default="false", description="Makes the fields non-editable."),
             PropertySchema(
                 name="size",
-                kind="json",
-                choices=(),
-                type_text="WaKnownDateSize | 'small' | 'medium' | 'large'",
+                kind="enum",
+                choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The known date's size.",
+                description="The known date's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="appearance",
@@ -3702,16 +4262,6 @@ class WaKnownDate(Component):
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
         ),
-        fields=(
-            PropertySchema(
-                name="parts",
-                kind="json",
-                choices=(),
-                type_text="DateParts",
-                default=None,
-                description="The three field strings. Stored verbatim so user-typed digits round-trip faithfully.",
-            ),
-        ),
         events=("input", "change", "blur", "focus", "wa-invalid"),
         slots=("label", "hint"),
     )
@@ -3725,7 +4275,7 @@ class WaKnownDate(Component):
         disabled: bool | None = None,
         required: bool | None = None,
         readonly: bool | None = None,
-        size: Any = None,
+        size: Literal["xs", "s", "m", "l", "xl", "small", "medium", "large"] | None = None,
         appearance: Any = None,
         pill: bool | None = None,
         label: str | None = None,
@@ -3771,14 +4321,120 @@ class WaKnownDate(Component):
         )
 
 
+class WaLightbox(Component):
+    """Lightboxes show images and videos in a full-screen viewer that opens from their thumbnails. Use them for photo galleries, product images, or any media that deserves a closer look."""
+
+    tag = "wa-lightbox"
+    schema = ComponentSchema(
+        tag="wa-lightbox",
+        class_name="WaLightbox",
+        summary="Lightboxes show images and videos in a full-screen viewer that opens from their thumbnails. Use them for\nphoto galleries, product images, or any media that deserves a closer look.",
+        props=(
+            PropertySchema(
+                name="open",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Indicates whether or not the lightbox is open. Toggle this attribute to show and hide the lightbox.",
+            ),
+            PropertySchema(
+                name="index",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The zero-based index of the current item. Set this before opening to choose which item the lightbox starts on.",
+            ),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default="",
+                description='A label that describes the lightbox to assistive devices, e.g. "Vacation photos".',
+            ),
+            PropertySchema(
+                name="loop",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Wraps around when navigating past the first or last item with the buttons or the keyboard.",
+            ),
+            PropertySchema(
+                name="with-thumbnails",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Shows a strip of thumbnails for jumping between items.",
+            ),
+            PropertySchema(
+                name="without-navigation",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Hides the previous and next buttons. Swiping and the arrow keys still work. The buttons are always hidden on touch\nscreens, where swiping takes their place.",
+            ),
+            PropertySchema(
+                name="without-counter",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Hides the counter that shows the current item's position.",
+            ),
+            PropertySchema(
+                name="without-zoom", kind="boolean", choices=(), default="false", description="Disables zooming and removes the zoom button."
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=("wa-show", "wa-after-show", "wa-hide", "wa-after-hide", "wa-item-change"),
+        slots=("", "actions", "close-icon", "previous-icon", "next-icon", "zoom-in-icon", "zoom-out-icon"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        open: bool | None = None,
+        index: float | None = None,
+        label: str | None = None,
+        loop: bool | None = None,
+        with_thumbnails: bool | None = None,
+        without_navigation: bool | None = None,
+        without_counter: bool | None = None,
+        without_zoom: bool | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "open": open,
+                "index": index,
+                "label": label,
+                "loop": loop,
+                "with-thumbnails": with_thumbnails,
+                "without-navigation": without_navigation,
+                "without-counter": without_counter,
+                "without-zoom": without_zoom,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaMarkdown(Component):
-    """Markdown elements render markdown content as HTML directly in the browser, making it easy to display user-generated content or documentation without a server-side build step."""
+    """Markdown elements render markdown content as HTML directly in the browser, with no server-side build step."""
 
     tag = "wa-markdown"
     schema = ComponentSchema(
         tag="wa-markdown",
         class_name="WaMarkdown",
-        summary="Markdown elements render markdown content as HTML directly in the browser, making it easy to display\nuser-generated content or documentation without a server-side build step.",
+        summary="Markdown elements render markdown content as HTML directly in the browser, with no server-side build step.",
         props=(
             PropertySchema(
                 name="tab-size",
@@ -3922,7 +4578,7 @@ class WaNumberInput(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The input's size.",
+                description="The input's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="appearance",
@@ -4086,6 +4742,169 @@ class WaNumberInput(Component):
         )
 
 
+class WaNumberTicker(Component):
+    """Number tickers count up or down to a value when they scroll into view and format it with the Intl.NumberFormat API. Use them for dashboard stats, landing page metrics, and running totals."""
+
+    tag = "wa-number-ticker"
+    schema = ComponentSchema(
+        tag="wa-number-ticker",
+        class_name="WaNumberTicker",
+        summary="Number tickers count up or down to a value when they scroll into view and format it with the\nIntl.NumberFormat API. Use them for dashboard stats, landing page metrics, and running totals.",
+        props=(
+            PropertySchema(
+                name="value",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The number to count to. Once the ticker has started, changing it counts from the number currently displayed to the\nnew value.",
+            ),
+            PropertySchema(
+                name="start-value",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The number to count from on the first run and when `restart()` is called.",
+            ),
+            PropertySchema(
+                name="duration",
+                kind="number",
+                choices=(),
+                default="2000",
+                description="The longest a count can take, in milliseconds. A count ends early once the number shown stops changing. Set to `0`\nto skip the animation.",
+            ),
+            PropertySchema(
+                name="delay",
+                kind="number",
+                choices=(),
+                default="0",
+                description="The number of milliseconds to wait before counting from the start value. Later value changes aren't delayed.",
+            ),
+            PropertySchema(
+                name="easing",
+                kind="json",
+                choices=(),
+                default=None,
+                description="The easing function to use for counting. Accepts any CSS easing function, such as `linear`, `ease-in-out`,\n`cubic-bezier()`, `steps()`, or `linear()`. Invalid values fall back to the default.",
+            ),
+            PropertySchema(
+                name="eager",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Starts counting right away instead of waiting until the ticker scrolls into view.",
+            ),
+            PropertySchema(
+                name="type", kind="enum", choices=("currency", "decimal", "percent"), default="decimal", description="The formatting style to use."
+            ),
+            PropertySchema(name="without-grouping", kind="boolean", choices=(), default="false", description="Turns off grouping separators."),
+            PropertySchema(
+                name="currency",
+                kind="string",
+                choices=(),
+                default="USD",
+                description="The [ISO 4217](https://en.wikipedia.org/wiki/ISO_4217) currency code to use when formatting.",
+            ),
+            PropertySchema(
+                name="currency-display",
+                kind="enum",
+                choices=("symbol", "narrowSymbol", "code", "name"),
+                default="symbol",
+                description="How to display the currency.",
+            ),
+            PropertySchema(
+                name="minimum-integer-digits",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The minimum number of integer digits to use. Possible values are 1-21.",
+            ),
+            PropertySchema(
+                name="minimum-fraction-digits",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The minimum number of fraction digits to use. Possible values are 0-100. If only one fraction digit option is set,\nit's used for both.",
+            ),
+            PropertySchema(
+                name="maximum-fraction-digits",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The maximum number of fraction digits to use. Possible values are 0-100. If only one fraction digit option is set,\nit's used for both.",
+            ),
+            PropertySchema(
+                name="minimum-significant-digits",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The minimum number of significant digits to use. Possible values are 1-21.",
+            ),
+            PropertySchema(
+                name="maximum-significant-digits",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The maximum number of significant digits to use. Possible values are 1-21.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=("wa-finish",),
+        slots=(),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        value: float | None = None,
+        start_value: float | None = None,
+        duration: float | None = None,
+        delay: float | None = None,
+        easing: Any = None,
+        eager: bool | None = None,
+        type: Literal["currency", "decimal", "percent"] | None = None,
+        without_grouping: bool | None = None,
+        currency: str | None = None,
+        currency_display: Literal["symbol", "narrowSymbol", "code", "name"] | None = None,
+        minimum_integer_digits: float | None = None,
+        minimum_fraction_digits: float | None = None,
+        maximum_fraction_digits: float | None = None,
+        minimum_significant_digits: float | None = None,
+        maximum_significant_digits: float | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "value": value,
+                "start-value": start_value,
+                "duration": duration,
+                "delay": delay,
+                "easing": easing,
+                "eager": eager,
+                "type": type,
+                "without-grouping": without_grouping,
+                "currency": currency,
+                "currency-display": currency_display,
+                "minimum-integer-digits": minimum_integer_digits,
+                "minimum-fraction-digits": minimum_fraction_digits,
+                "maximum-fraction-digits": maximum_fraction_digits,
+                "minimum-significant-digits": minimum_significant_digits,
+                "maximum-significant-digits": maximum_significant_digits,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaTag(Component):
     """Tags label, categorize, or represent selections with a compact visual marker. Use them for status indicators, filters, or removable chips."""
 
@@ -4110,7 +4929,11 @@ class WaTag(Component):
                 description="The tag's visual appearance.",
             ),
             PropertySchema(
-                name="size", kind="enum", choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"), default="m", description="The tag's size."
+                name="size",
+                kind="enum",
+                choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
+                default="m",
+                description="The tag's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(name="pill", kind="boolean", choices=(), default="false", description="Draws a pill-style tag with rounded edges."),
             PropertySchema(
@@ -4155,75 +4978,6 @@ class WaTag(Component):
         )
 
 
-class WaOption(Component):
-    """Options represent the individual choices inside a select or similar form control. Each option holds a value and the label shown to the user."""
-
-    tag = "wa-option"
-    schema = ComponentSchema(
-        tag="wa-option",
-        class_name="WaOption",
-        summary="Options represent the individual choices inside a select or similar form control. Each option holds a value\nand the label shown to the user.",
-        props=(
-            PropertySchema(
-                name="value",
-                kind="string",
-                choices=(),
-                default="",
-                description="The option's value. When selected, the containing form control will receive this value. The value must be unique\nfrom other options in the same group. Values may not contain spaces, as spaces are used as delimiters when listing\nmultiple values.",
-            ),
-            PropertySchema(
-                name="disabled",
-                kind="boolean",
-                choices=(),
-                default="false",
-                description="Draws the option in a disabled state, preventing selection.",
-            ),
-            PropertySchema(name="selected", kind="boolean", choices=(), default="false", description="Selects an option initially."),
-            PropertySchema(
-                name="label",
-                kind="string",
-                choices=(),
-                default=None,
-                description="The option’s plain text label.\nUsually automatically generated, but can be useful to provide manually for cases involving complex content.",
-            ),
-            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
-        ),
-        fields=(PropertySchema(name="current", kind="boolean", choices=(), default="false", description=None),),
-        events=(),
-        slots=("", "start", "end"),
-    )
-
-    def __init__(
-        self,
-        *children: Child,
-        key: str | None = None,
-        value: str | None = None,
-        disabled: bool | None = None,
-        selected: bool | None = None,
-        label: str | None = None,
-        dir: str | None = None,
-        lang: str | None = None,
-        did_ssr: Any = None,
-        **props: Any,
-    ) -> None:
-        super().__init__(
-            *children,
-            key=key,
-            props={
-                "value": value,
-                "disabled": disabled,
-                "selected": selected,
-                "label": label,
-                "dir": dir,
-                "lang": lang,
-                "did-ssr": did_ssr,
-            },
-            **props,
-        )
-
-
 class WaSelect(Component):
     """Selects let users choose one or more values from a dropdown list of predefined options. Use them in forms when a fixed set of choices needs to fit in limited space."""
 
@@ -4252,7 +5006,7 @@ class WaSelect(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The select's size.",
+                description="The select's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="placeholder", kind="string", choices=(), default="", description="Placeholder text to show as a hint when the select is empty."
@@ -4393,6 +5147,75 @@ class WaSelect(Component):
         )
 
 
+class WaOption(Component):
+    """Options represent the individual choices inside a select or similar form control. Each option holds a value and the label shown to the user."""
+
+    tag = "wa-option"
+    schema = ComponentSchema(
+        tag="wa-option",
+        class_name="WaOption",
+        summary="Options represent the individual choices inside a select or similar form control. Each option holds a value\nand the label shown to the user.",
+        props=(
+            PropertySchema(
+                name="value",
+                kind="string",
+                choices=(),
+                default="",
+                description="The option's value. When selected, the containing form control will receive this value. The value must be unique\nfrom other options in the same group. Values may not contain spaces, as spaces are used as delimiters when listing\nmultiple values.",
+            ),
+            PropertySchema(
+                name="disabled",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Draws the option in a disabled state, preventing selection.",
+            ),
+            PropertySchema(name="selected", kind="boolean", choices=(), default="false", description="Selects an option initially."),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The option’s plain text label.\nUsually automatically generated, but can be useful to provide manually for cases involving complex content.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        fields=(PropertySchema(name="current", kind="boolean", choices=(), default="false", description=None),),
+        events=(),
+        slots=("", "start", "end"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        value: str | None = None,
+        disabled: bool | None = None,
+        selected: bool | None = None,
+        label: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "value": value,
+                "disabled": disabled,
+                "selected": selected,
+                "label": label,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaOtpInput(Component):
     """OTP inputs collect one-time passcodes, PINs, and other fixed-length codes, one character per segment. Use them for SMS verification, two-factor authentication, and invite codes."""
 
@@ -4445,7 +5268,7 @@ class WaOtpInput(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The size of each segment.",
+                description="The size of each segment. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="label",
@@ -4599,6 +5422,13 @@ class WaPage(Component):
                 description='The view is a reflection of the "mobileBreakpoint", when the page is larger than the `mobile-breakpoint` (768px by\ndefault), it is considered to be a "desktop" view. The view is merely a way to distinguish when to show/hide the\nnavigation. You can use additional media queries to make other adjustments to content as necessary.\nThe default is "desktop" because the "mobile navigation drawer" isn\'t accessible via SSR due to drawer requiring JS.',
             ),
             PropertySchema(
+                name="nonce",
+                kind="string",
+                choices=(),
+                default=None,
+                description="Sets a `nonce` for the injected `<style>` tag used for handling media queries. The style tag will use `window.litNonce` if `nonce` isn't defined on `<wa-page>`",
+            ),
+            PropertySchema(
                 name="nav-open",
                 kind="boolean",
                 choices=(),
@@ -4613,6 +5443,13 @@ class WaPage(Component):
                 description='At what page width to hide the "navigation" slot and collapse into a hamburger button.\nAccepts both numbers (interpreted as px) and CSS lengths (e.g. `50em`), which are resolved based on the root element.',
             ),
             PropertySchema(
+                name="disable-sticky",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A space-separated list of regions that should not stick as the page scrolls, in any order. Accepts `banner`,\n`header`, `subheader`, `menu`, and `aside`.",
+            ),
+            PropertySchema(
                 name="navigation-placement",
                 kind="enum",
                 choices=("start", "end"),
@@ -4624,7 +5461,7 @@ class WaPage(Component):
                 kind="boolean",
                 choices=(),
                 default="false",
-                description="Determines whether or not to hide the default hamburger button.\nThis will automatically flip to \"true\" if you add an element with `data-toggle-nav` anywhere in the element light DOM.\nGenerally this will be set for you and you don't need to do anything, unless you're using SSR, in which case you should set this manually for initial page loads.",
+                description="Determines whether or not to hide the default hamburger button. This will automatically flip to \"true\" if you add\nan element with `data-toggle-nav` anywhere in the element light DOM. Generally this will be set for you and you\ndon't need to do anything, unless you're using SSR, in which case you should set this manually for initial page\nloads. If you set this yourself, automatic detection is skipped. This is useful when your toggle lives inside\nanother component's shadow root, where it can't be detected.",
             ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
@@ -4659,8 +5496,10 @@ class WaPage(Component):
         *children: Child,
         key: str | None = None,
         view: Literal["mobile", "desktop"] | None = None,
+        nonce: str | None = None,
         nav_open: bool | None = None,
         mobile_breakpoint: str | None = None,
+        disable_sticky: str | None = None,
         navigation_placement: Literal["start", "end"] | None = None,
         disable_navigation_toggle: bool | None = None,
         dir: str | None = None,
@@ -4673,8 +5512,10 @@ class WaPage(Component):
             key=key,
             props={
                 "view": view,
+                "nonce": nonce,
                 "nav-open": nav_open,
                 "mobile-breakpoint": mobile_breakpoint,
+                "disable-sticky": disable_sticky,
                 "navigation-placement": navigation_placement,
                 "disable-navigation-toggle": disable_navigation_toggle,
                 "dir": dir,
@@ -4731,7 +5572,7 @@ class WaPagination(Component):
                 choices=(),
                 type_text="string | ((page: number) => string)",
                 default="",
-                description="A URL template used to render page items as links instead of buttons. When set, items render as `<a>` elements for\nSSR, SEO, and no-JS support. Provide a string with `{page}` as a placeholder for the page number, e.g.\n`/products?page={page}`. In JavaScript, you can also assign a function that receives the page number and returns\nthe URL, e.g. `el.hrefTemplate = page => \\`/products?page=${page}\\``.",
+                description="A URL template used to render page items as links instead of buttons. When set, items render as `<a>` elements for\nSSR, SEO, and no-JS support. Provide a string with `{page}` as a placeholder for the page number, e.g.\n`/products?page={page}`. In JavaScript, you can also assign a function that receives the page number and returns\nthe URL, e.g. `` el.hrefTemplate = page => `/products?page=${page}` ``.",
             ),
             PropertySchema(
                 name="hide-single-page", kind="boolean", choices=(), default="false", description="Renders nothing when there's only one page."
@@ -4864,7 +5705,17 @@ class WaPopover(Component):
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
         ),
-        fields=(PropertySchema(name="popup", kind="json", choices=(), type_text="WaPopup", default=None, description=None),),
+        fields=(
+            PropertySchema(name="popup", kind="json", choices=(), type_text="WaPopup", default=None, description=None),
+            PropertySchema(
+                name="anchor",
+                kind="json",
+                choices=(),
+                type_text="null | Element | VirtualElement",
+                default=None,
+                description="A virtual anchor only positions the popover. It gets no trigger ARIA and no focus return.",
+            ),
+        ),
         events=("wa-show", "wa-after-show", "wa-hide", "wa-after-hide"),
         slots=("",),
     )
@@ -5056,13 +5907,37 @@ class WaQrCode(Component):
                 default="H",
                 description="The level of error correction to use. [Learn more](https://www.qrcode.com/en/about/error_correction.html)",
             ),
-            PropertySchema(name="image", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="image-background", kind="string", choices=(), default=None, description=None),
-            PropertySchema(name="image-coverage", kind="number", choices=(), default=None, description=None),
-            PropertySchema(name="image-padding", kind="number", choices=(), default=None, description=None),
+            PropertySchema(
+                name="image",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The URL of an image, such as a logo, to draw in the center of the QR code.",
+            ),
+            PropertySchema(
+                name="image-background",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The color drawn behind the image. This can be any valid CSS color, but not a CSS custom property.",
+            ),
+            PropertySchema(
+                name="image-coverage",
+                kind="number",
+                choices=(),
+                default=None,
+                description="How much of the QR code the image may cover, from `0` to `1`. Defaults to `0.5`. Higher values are harder to\nscan.",
+            ),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+            PropertySchema(
+                name="image-padding",
+                kind="number",
+                choices=(),
+                default=None,
+                description="Retained for compatibility. Web Awesome 3.16 ignores this value.",
+            ),
         ),
         events=(),
         slots=(),
@@ -5082,10 +5957,10 @@ class WaQrCode(Component):
         image: str | None = None,
         image_background: str | None = None,
         image_coverage: float | None = None,
-        image_padding: float | None = None,
         dir: str | None = None,
         lang: str | None = None,
         did_ssr: Any = None,
+        image_padding: float | None = None,
         **props: Any,
     ) -> None:
         super().__init__(
@@ -5102,10 +5977,10 @@ class WaQrCode(Component):
                 "image": image,
                 "image-background": image_background,
                 "image-coverage": image_coverage,
-                "image-padding": image_padding,
                 "dir": dir,
                 "lang": lang,
                 "did-ssr": did_ssr,
+                "image-padding": image_padding,
             },
             **props,
         )
@@ -5135,7 +6010,7 @@ class WaRadio(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default=None,
-                description="The radio's size. When used inside a radio group, the size will be determined by the radio group's size, which will\noverride this attribute.",
+                description="The radio's size. When used inside a radio group, the size will be determined by the radio group's size, which will\noverride this attribute. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the radio."),
             PropertySchema(
@@ -5240,7 +6115,7 @@ class WaRadioGroup(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default=None,
-                description="The radio group's size. When present, this size will be applied to all `<wa-radio>` items inside.",
+                description="The radio group's size. When present, this size will be applied to all `<wa-radio>` items inside. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="required",
@@ -5444,7 +6319,7 @@ class WaRating(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The component's size.",
+                description="The component's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(name="custom-error", kind="string", choices=(), default=None, description=None),
             PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
@@ -5775,7 +6650,7 @@ class WaSlider(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The slider's size.",
+                description="The slider's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="indicator-offset",
@@ -5791,7 +6666,7 @@ class WaSlider(Component):
                 kind="number",
                 choices=(),
                 default="1",
-                description="The granularity the value must adhere to when incrementing and decrementing.",
+                description="The granularity the value must adhere to when incrementing and decrementing. Steps are counted from `min`.",
             ),
             PropertySchema(
                 name="autofocus",
@@ -6012,6 +6887,89 @@ class WaSplitPanel(Component):
         )
 
 
+class WaStepper(Component):
+    """Steppers visually guide users through a process step by step, breaking content into clear, logical stages. Use them for checkout flows, multi-step setup, onboarding, or just to show the status of a process."""
+
+    tag = "wa-stepper"
+    schema = ComponentSchema(
+        tag="wa-stepper",
+        class_name="WaStepper",
+        summary="Steppers visually guide users through a process step by step, breaking content into clear, logical\nstages. Use them for checkout flows, multi-step setup, onboarding, or just to show the status of a process.",
+        props=(
+            PropertySchema(
+                name="active",
+                kind="string",
+                choices=(),
+                default="",
+                description="The name of the active step. Falls back to the first step if unset, or if it doesn't match any step's name.",
+            ),
+            PropertySchema(
+                name="orientation",
+                kind="enum",
+                choices=("horizontal", "vertical", "auto"),
+                default="horizontal",
+                description="The stepper's layout direction. `auto` lays steps out in a row and stacks them when the stepper is too narrow to\ngive each step about 6em of width, so labels stay legible on small screens; use it for anything shown on a\nphone. It relies on measuring the stepper, so a server-rendered `auto` stepper starts as a row and stacks once\nit hydrates, which is why `horizontal` is the default.",
+            ),
+            PropertySchema(
+                name="linear",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Requires steps to be completed in order. When set, `next()`/`goTo()`/a `data-stepper` invoker and, if\n`clickable` is also set, clicking or activating a step can't reach a step until every step before it is\ncompleted. Every step past that point renders as locked.",
+            ),
+            PropertySchema(
+                name="clickable",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Allows clicking a step, or focusing it and pressing Enter/Space, to jump straight to it. When unset (the\ndefault), only `next()`/`previous()`/`goTo()` change the active step, e.g. from your own Next/Back buttons or a\n`data-stepper` invoker.",
+            ),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default="",
+                description="A label that describes the stepper to assistive devices. Especially useful when more than one is on the page.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=("detail", "wa-before-step-change", "wa-step-change"),
+        slots=("",),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        active: str | None = None,
+        orientation: Literal["horizontal", "vertical", "auto"] | None = None,
+        linear: bool | None = None,
+        clickable: bool | None = None,
+        label: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "active": active,
+                "orientation": orientation,
+                "linear": linear,
+                "clickable": clickable,
+                "label": label,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaSwitch(Component):
     """Switches toggle a single setting on or off and apply the change immediately, without requiring a form submission."""
 
@@ -6041,7 +6999,7 @@ class WaSwitch(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The switch's size.",
+                description="The switch's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the switch."),
             PropertySchema(
@@ -6280,6 +7238,254 @@ class WaTabGroup(Component):
         )
 
 
+class WaTagInput(Component):
+    """Tag inputs collect a list of short values, such as keywords, email addresses, or labels, as removable tags. Users add a tag by typing and pressing Enter or a delimiter, and each tag is submitted as its own form value."""
+
+    tag = "wa-tag-input"
+    schema = ComponentSchema(
+        tag="wa-tag-input",
+        class_name="WaTagInput",
+        summary="Tag inputs collect a list of short values, such as keywords, email addresses, or labels, as removable tags.\nUsers add a tag by typing and pressing Enter or a delimiter, and each tag is submitted as its own form value.",
+        props=(
+            PropertySchema(
+                name="value",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The default value of the form control as a delimiter-separated string. Primarily used for resetting the form\ncontrol.",
+            ),
+            PropertySchema(
+                name="delimiter",
+                kind="string",
+                choices=(),
+                default=",",
+                description='The characters that turn typed text into a tag. Each character is a separate delimiter, so `",;"` accepts both\ncommas and semicolons. Pasted text is split on the same characters. Set to an empty string so only Enter adds a\ntag. Also used to parse the `value` attribute, which falls back to a comma when the delimiter is empty.',
+            ),
+            PropertySchema(
+                name="max-tags",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The maximum number of tags that can be added. Once reached, no more tags can be added until one is removed.",
+            ),
+            PropertySchema(
+                name="min-tags",
+                kind="number",
+                choices=(),
+                default=None,
+                description="The minimum number of tags required for the control to be valid. Has no effect when there are no tags.",
+            ),
+            PropertySchema(
+                name="allow-duplicates",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Allows the same tag to be added more than once. By default, duplicates are ignored.",
+            ),
+            PropertySchema(name="with-clear", kind="boolean", choices=(), default="false", description="Adds a clear button that removes all tags."),
+            PropertySchema(
+                name="placeholder",
+                kind="string",
+                choices=(),
+                default="",
+                description="Placeholder text to show in the text box. Hidden once the maximum number of tags is reached.",
+            ),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default="",
+                description="The tag input's label. If you need to display HTML, use the `label` slot instead.",
+            ),
+            PropertySchema(
+                name="hint",
+                kind="string",
+                choices=(),
+                default="",
+                description="The tag input's hint. If you need to display HTML, use the `hint` slot instead.",
+            ),
+            PropertySchema(
+                name="with-label",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in a `label` element so the server-rendered markup\nincludes the label before the component hydrates on the client.",
+            ),
+            PropertySchema(
+                name="with-hint",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in a `hint` element so the server-rendered markup\nincludes the hint before the component hydrates on the client.",
+            ),
+            PropertySchema(
+                name="size",
+                kind="enum",
+                choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
+                default="m",
+                description="The tag input's size. Also applied to each tag. The long forms small, medium and large are deprecated.",
+            ),
+            PropertySchema(
+                name="appearance",
+                kind="enum",
+                choices=("filled", "outlined", "filled-outlined"),
+                default="outlined",
+                description="The tag input's visual appearance.",
+            ),
+            PropertySchema(
+                name="pill",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Draws a pill-style tag input, and pill-style tags, with rounded edges.",
+            ),
+            PropertySchema(
+                name="readonly",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Makes the tag input readonly. Tags stay visible and are still submitted, but can't be added or removed.",
+            ),
+            PropertySchema(
+                name="required",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Makes the tag input a required field, so at least one tag must be added.",
+            ),
+            PropertySchema(
+                name="autocapitalize",
+                kind="enum",
+                choices=("off", "none", "on", "sentences", "words", "characters"),
+                default=None,
+                description="Controls whether and how text input is automatically capitalized as it is entered by the user.",
+            ),
+            PropertySchema(
+                name="autocorrect",
+                kind="boolean",
+                choices=(),
+                default=None,
+                description='Indicates whether the browser\'s autocorrect feature is on or off. When set as an attribute, use `"off"` or `"on"`.\nWhen set as a property, use `true` or `false`.',
+            ),
+            PropertySchema(
+                name="autocomplete",
+                kind="string",
+                choices=(),
+                default=None,
+                description="Specifies what permission the browser has to provide assistance in filling out form field values. Refer to\n[this page on MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Attributes/autocomplete) for available values.\nDefaults to `off`.",
+            ),
+            PropertySchema(
+                name="enterkeyhint",
+                kind="enum",
+                choices=("enter", "done", "go", "next", "previous", "search", "send"),
+                default=None,
+                description="Used to customize the label or icon of the Enter key on virtual keyboards.",
+            ),
+            PropertySchema(name="spellcheck", kind="boolean", choices=(), default="true", description="Enables spell checking on the text box."),
+            PropertySchema(
+                name="inputmode",
+                kind="enum",
+                choices=("none", "text", "decimal", "numeric", "tel", "search", "email", "url"),
+                default=None,
+                description="Tells the browser what type of data will be entered by the user, allowing it to display the appropriate virtual\nkeyboard on supportive devices.",
+            ),
+            PropertySchema(
+                name="name",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The name of the input, submitted as a name/value pair with form data.",
+            ),
+            PropertySchema(name="disabled", kind="boolean", choices=(), default="false", description="Disables the form control."),
+            PropertySchema(name="custom-error", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        fields=(
+            PropertySchema(
+                name="inputValue",
+                kind="string",
+                choices=(),
+                default="",
+                description="The text currently typed in the text box that hasn't become a tag yet.",
+            ),
+        ),
+        events=("input", "change", "blur", "focus", "wa-create", "wa-clear", "wa-invalid"),
+        slots=("label", "start", "end", "clear-icon", "hint"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        value: str | None = None,
+        delimiter: str | None = None,
+        max_tags: float | None = None,
+        min_tags: float | None = None,
+        allow_duplicates: bool | None = None,
+        with_clear: bool | None = None,
+        placeholder: str | None = None,
+        label: str | None = None,
+        hint: str | None = None,
+        with_label: bool | None = None,
+        with_hint: bool | None = None,
+        size: Literal["xs", "s", "m", "l", "xl", "small", "medium", "large"] | None = None,
+        appearance: Literal["filled", "outlined", "filled-outlined"] | None = None,
+        pill: bool | None = None,
+        readonly: bool | None = None,
+        required: bool | None = None,
+        autocapitalize: Literal["off", "none", "on", "sentences", "words", "characters"] | None = None,
+        autocorrect: bool | None = None,
+        autocomplete: str | None = None,
+        enterkeyhint: Literal["enter", "done", "go", "next", "previous", "search", "send"] | None = None,
+        spellcheck: bool | None = None,
+        inputmode: Literal["none", "text", "decimal", "numeric", "tel", "search", "email", "url"] | None = None,
+        name: str | None = None,
+        disabled: bool | None = None,
+        custom_error: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "value": value,
+                "delimiter": delimiter,
+                "max-tags": max_tags,
+                "min-tags": min_tags,
+                "allow-duplicates": allow_duplicates,
+                "with-clear": with_clear,
+                "placeholder": placeholder,
+                "label": label,
+                "hint": hint,
+                "with-label": with_label,
+                "with-hint": with_hint,
+                "size": size,
+                "appearance": appearance,
+                "pill": pill,
+                "readonly": readonly,
+                "required": required,
+                "autocapitalize": autocapitalize,
+                "autocorrect": autocorrect,
+                "autocomplete": autocomplete,
+                "enterkeyhint": enterkeyhint,
+                "spellcheck": spellcheck,
+                "inputmode": inputmode,
+                "name": name,
+                "disabled": disabled,
+                "custom-error": custom_error,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaTextarea(Component):
     """Textareas collect multi-line text input from the user, with optional resizing and character counting."""
 
@@ -6309,7 +7515,7 @@ class WaTextarea(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The textarea's size.",
+                description="The textarea's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="appearance",
@@ -6526,11 +7732,10 @@ class WaTimeInput(Component):
             ),
             PropertySchema(
                 name="size",
-                kind="json",
-                choices=(),
-                type_text="WaTimeInputSize | 'small' | 'medium' | 'large'",
+                kind="enum",
+                choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The time picker's size.",
+                description="The time picker's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="appearance",
@@ -6636,7 +7841,7 @@ class WaTimeInput(Component):
         disabled: bool | None = None,
         required: bool | None = None,
         readonly: bool | None = None,
-        size: Any = None,
+        size: Literal["xs", "s", "m", "l", "xl", "small", "medium", "large"] | None = None,
         appearance: Literal["filled", "outlined", "filled-outlined"] | None = None,
         pill: bool | None = None,
         label: str | None = None,
@@ -6694,6 +7899,148 @@ class WaTimeInput(Component):
         )
 
 
+class WaTimelineItem(Component):
+    """Timeline items represent a single entry inside a `<wa-timeline>`, such as one event in an order history or activity feed."""
+
+    tag = "wa-timeline-item"
+    schema = ComponentSchema(
+        tag="wa-timeline-item",
+        class_name="WaTimelineItem",
+        summary="Timeline items represent a single entry inside a `<wa-timeline>`, such as one event in an order history or\nactivity feed.",
+        props=(
+            PropertySchema(
+                name="variant",
+                kind="enum",
+                choices=("neutral", "brand", "success", "warning", "danger"),
+                default="neutral",
+                description="Colors the item's marker. Neutral items keep a quiet marker, so a variant stands out against them. The color is\ncosmetic; pair it with an icon and a clear label when an entry needs to read as failed or flagged.",
+            ),
+            PropertySchema(
+                name="with-opposite",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in an `opposite` element, so the server-rendered markup\nincludes it before the component hydrates on the client.",
+            ),
+            PropertySchema(
+                name="with-icon",
+                kind="boolean",
+                choices=(),
+                default="false",
+                description="Only required for SSR. Set to `true` if you're slotting in an `icon` element, so the server-rendered markup sizes\nthe marker for it before the component hydrates on the client.",
+            ),
+            PropertySchema(name="role", kind="string", choices=(), default="listitem", description=None),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=(),
+        slots=("", "opposite", "icon"),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        variant: Literal["neutral", "brand", "success", "warning", "danger"] | None = None,
+        with_opposite: bool | None = None,
+        with_icon: bool | None = None,
+        role: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "variant": variant,
+                "with-opposite": with_opposite,
+                "with-icon": with_icon,
+                "role": role,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
+class WaTimeline(Component):
+    """Timelines lay out a chronological list of events, such as an order history, activity feed, or changelog."""
+
+    tag = "wa-timeline"
+    schema = ComponentSchema(
+        tag="wa-timeline",
+        class_name="WaTimeline",
+        summary="Timelines lay out a chronological list of events, such as an order history, activity feed, or changelog.",
+        props=(
+            PropertySchema(
+                name="orientation",
+                kind="enum",
+                choices=("horizontal", "vertical", "auto"),
+                default="vertical",
+                description="The timeline's layout direction. `auto` lays the items out in a row when there's room and in a column when the\ntimeline is too narrow. It measures in the browser, so a server-rendered `auto` timeline starts as a column.\n`vertical` stays the default.",
+            ),
+            PropertySchema(
+                name="marker-placement",
+                kind="enum",
+                choices=("start", "end", "alternate"),
+                default="start",
+                description="Which side of each item's content the marker sits on. `start` puts the marker before the content and `end` puts\nit after. `alternate` switches sides on every other item, so the rail runs down the middle. An alternating timeline\nnarrower than 30em lays every item out like `start` until it has room. Only applies while the timeline is laid out\nas a column.",
+            ),
+            PropertySchema(
+                name="marker-alignment",
+                kind="enum",
+                choices=("start", "center"),
+                default="start",
+                description="Where the marker sits along its item. `start` lines it up with the first line of text. `center` centers it on the\nitem's full height and runs the connector behind it as one line, which suits cards. Only applies while the\ntimeline is laid out as a column.",
+            ),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default="",
+                description="A label that describes the timeline to assistive devices. Especially useful when more than one is on the page.",
+            ),
+            PropertySchema(name="dir", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="lang", kind="string", choices=(), default=None, description=None),
+            PropertySchema(name="did-ssr", kind="json", choices=(), default=None, description=None),
+        ),
+        events=(),
+        slots=("",),
+    )
+
+    def __init__(
+        self,
+        *children: Child,
+        key: str | None = None,
+        orientation: Literal["horizontal", "vertical", "auto"] | None = None,
+        marker_placement: Literal["start", "end", "alternate"] | None = None,
+        marker_alignment: Literal["start", "center"] | None = None,
+        label: str | None = None,
+        dir: str | None = None,
+        lang: str | None = None,
+        did_ssr: Any = None,
+        **props: Any,
+    ) -> None:
+        super().__init__(
+            *children,
+            key=key,
+            props={
+                "orientation": orientation,
+                "marker-placement": marker_placement,
+                "marker-alignment": marker_alignment,
+                "label": label,
+                "dir": dir,
+                "lang": lang,
+                "did-ssr": did_ssr,
+            },
+            **props,
+        )
+
+
 class WaToastItem(Component):
     """Toast items are individual notifications displayed within a toast container."""
 
@@ -6715,7 +8062,7 @@ class WaToastItem(Component):
                 kind="enum",
                 choices=("xs", "s", "m", "l", "xl", "small", "medium", "large"),
                 default="m",
-                description="The toast item's size.",
+                description="The toast item's size. The long forms small, medium and large are deprecated.",
             ),
             PropertySchema(
                 name="duration",
@@ -6879,10 +8226,37 @@ class WaZoomableFrame(Component):
         props=(
             PropertySchema(name="src", kind="string", choices=(), default=None, description="The URL of the content to display."),
             PropertySchema(name="srcdoc", kind="string", choices=(), default=None, description="Inline HTML to display."),
+            PropertySchema(
+                name="allow",
+                kind="string",
+                choices=(),
+                default=None,
+                description="A [Permissions Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Permissions_Policy) that controls which\nfeatures the embedded content can use, e.g. `clipboard-write; fullscreen`. The browser reads this when the frame\nloads, so changing it afterwards has no effect until the frame navigates again.",
+            ),
             PropertySchema(name="allowfullscreen", kind="boolean", choices=(), default="false", description="Allows fullscreen mode."),
             PropertySchema(name="loading", kind="enum", choices=("eager", "lazy"), default="eager", description="Controls iframe loading behavior."),
+            PropertySchema(
+                name="name",
+                kind="string",
+                choices=(),
+                default=None,
+                description="The name of the frame, which lets it be targeted by links and forms using the same name.",
+            ),
             PropertySchema(name="referrerpolicy", kind="string", choices=(), default=None, description="Controls referrer information."),
-            PropertySchema(name="sandbox", kind="string", choices=(), default=None, description="Security restrictions for the iframe."),
+            PropertySchema(
+                name="sandbox",
+                kind="string",
+                choices=(),
+                default=None,
+                description="Security restrictions for the iframe. The browser reads this when the frame loads, so changing it afterwards has\nno effect until the frame navigates again.",
+            ),
+            PropertySchema(
+                name="label",
+                kind="string",
+                choices=(),
+                default="",
+                description="An accessible name for the frame. Screen readers announce it when moving between frames, so set one that describes\nthe frame's content.",
+            ),
             PropertySchema(
                 name="zoom", kind="number", choices=(), default="1", description="The current zoom of the frame, e.g. 0 = 0% and 1 = 100%."
             ),
@@ -6916,10 +8290,13 @@ class WaZoomableFrame(Component):
         key: str | None = None,
         src: str | None = None,
         srcdoc: str | None = None,
+        allow: str | None = None,
         allowfullscreen: bool | None = None,
         loading: Literal["eager", "lazy"] | None = None,
+        name: str | None = None,
         referrerpolicy: str | None = None,
         sandbox: str | None = None,
+        label: str | None = None,
         zoom: float | None = None,
         zoom_levels: str | None = None,
         without_controls: bool | None = None,
@@ -6936,10 +8313,13 @@ class WaZoomableFrame(Component):
             props={
                 "src": src,
                 "srcdoc": srcdoc,
+                "allow": allow,
                 "allowfullscreen": allowfullscreen,
                 "loading": loading,
+                "name": name,
                 "referrerpolicy": referrerpolicy,
                 "sandbox": sandbox,
+                "label": label,
                 "zoom": zoom,
                 "zoom-levels": zoom_levels,
                 "without-controls": without_controls,

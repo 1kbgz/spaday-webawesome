@@ -6,12 +6,15 @@
 Elements Manifest. Class names follow the upstream tags: `WaButton` maps to `<wa-button>`, `WaInput`
 maps to `<wa-input>`, and so on. Constructor keyword arguments mirror manifest attributes.
 
-All generated names are re-exported from `spaday_webawesome`.
+All 81 generated classes are re-exported from `spaday_webawesome`. Prefer the short sizes
+`xs`, `s`, `m`, `l`, and `xl`. The manifest retains the deprecated long sizes accepted by Web Awesome
+3.16, plus the unused carousel `slides` and `currentSlide` and QR code `image_padding` arguments
+for existing callers.
 
 ```python
 from spaday_webawesome import WaButton
 
-WaButton(variant="brand", size="small").text("Save")
+WaButton(variant="brand", size="s").text("Save")
 ```
 
 ## Helpers
