@@ -74,6 +74,12 @@ def test_tokens_are_structured_webawesome_tokens():
     assert "--spa-text: var(--wa-color-text-normal);" in css
 
 
+def test_catalog_covers_every_bundled_webawesome_element():
+    components = package.assets_dir / "vendor/@awesome.me/webawesome/dist/components"
+    bundled = {f"wa-{path.name}" for path in components.iterdir() if (path / f"{path.name}.js").is_file()}
+    assert {schema.tag for schema in package.catalog if schema.tag.startswith("wa-")} == bundled
+
+
 def test_generated_catalog_is_current():
     root = Path(__file__).parent.parent
     fresh = generate(str(root / "custom-elements.json"))

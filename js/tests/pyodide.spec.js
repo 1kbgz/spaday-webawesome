@@ -112,8 +112,24 @@ test("runs the component gallery in Pyodide", async ({ page }) => {
     "wa-tab-panel",
     "wa-tooltip",
   ]);
-  expect(rendered.count).toBe(70);
+  expect(rendered.count).toBe(81);
   expect(rendered.unrendered).toEqual([]);
+  const keywords = page.locator("wa-tag-input input");
+  await keywords.fill("spaday");
+  await keywords.press("Enter");
+  await expect(page.locator("wa-tag-input")).toHaveJSProperty("value", [
+    "spaday",
+  ]);
+  await page.locator('wa-step[name="payment"]').click();
+  await expect(page.locator("wa-stepper")).toHaveJSProperty(
+    "active",
+    "payment",
+  );
+  await expect(page.locator("wa-ambiance:state(loaded)")).toBeVisible();
+  await page.locator("wa-lightbox-item img").click();
+  await expect(page.locator("wa-lightbox")).toHaveJSProperty("open", true);
+  await page.keyboard.press("Escape");
+  await expect(page.locator("wa-lightbox")).toHaveJSProperty("open", false);
   await page.getByRole("button", { name: "Open dialog" }).click();
   await expect(page.locator("#saved-dialog")).toHaveJSProperty("open", true);
   await expect(page.getByRole("dialog")).toBeVisible();
